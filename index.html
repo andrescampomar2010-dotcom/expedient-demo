@@ -1,0 +1,693 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'"><title>Expedient · Demo documental</title><style>:root{color-scheme:light;--ink:#223b47;--muted:#566b74;--line:#dce5e8;--teal:#176e73;--wash:#edf5f5}*{box-sizing:border-box}body{margin:0;font:15px/1.55 system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:#f6f8f9}header{padding:28px 5%;background:#fff;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line)}h1{font-size:36px;margin:0;letter-spacing:-1px}h2{font-size:25px;margin:4px 0 12px}h3{font-size:19px;margin:26px 0 12px}h4{font-size:16px;margin:0 0 16px}p{margin:10px 0}.eyebrow,.tag{font-size:11px;letter-spacing:.08em;color:var(--teal);font-weight:650}.tag{padding:9px 14px;background:var(--wash);border-radius:20px}nav{padding:14px 5%;display:flex;gap:8px;overflow:auto;background:#fff}button,input,select,textarea{font:inherit}button{min-height:42px;padding:9px 14px;border:1px solid #c8d9de;background:#fff;border-radius:8px;color:var(--ink);cursor:pointer}button:hover{border-color:var(--teal);background:#f1f8f8}.primary,button.on{background:var(--teal);color:#fff;border-color:var(--teal)}main{max-width:1400px;margin:auto;padding:26px 5%}.toolbar,.actions{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:18px}.layout{display:grid;grid-template-columns:260px 1fr;gap:24px}aside,article{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;min-width:0}.case{display:block;width:100%;text-align:left;margin:10px 0}.case span,.case small{display:block;margin-top:5px}.case span{color:var(--teal)}.case small{color:var(--muted)}.selected{border:2px solid var(--teal)}.notice{padding:15px;background:var(--wash);border-left:3px solid var(--teal);margin:18px 0;font-size:14px}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}label{display:block;color:var(--muted);font-size:13px}input,select,textarea{display:block;width:100%;margin:6px 0;padding:10px;border:1px solid #c7d5db;border-radius:6px;color:var(--ink);background:#fff;min-width:0}textarea{min-height:100px}input[type=checkbox]{display:inline;width:auto;margin-right:8px}.line{border:1px solid var(--line);padding:20px;border-radius:10px;margin:18px 0;background:#fff}.line button{margin-top:10px}.badge{font-size:12px;color:var(--teal);font-weight:600}.muted,small{color:var(--muted)}.totals{display:flex;gap:28px;background:#f5f8f9;padding:18px;margin-top:20px}.totals strong{display:block}.warnings{background:#fff8ef;padding:20px 35px}.ok{color:#267048}.heading{display:flex;gap:18px;justify-content:space-between;align-items:start}#message{white-space:pre-wrap;margin:14px 5%;padding:15px;background:#fff6e8;border:1px solid #edd8b8;border-radius:8px}footer{padding:26px 5%;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}.check{font-size:14px;color:var(--ink)}@media(max-width:800px){header{padding:20px;gap:14px}header .tag{max-width:130px}main{padding:20px}.layout{grid-template-columns:1fr}.fields{grid-template-columns:1fr}.heading{display:block}.heading button{margin-bottom:12px}.totals{flex-direction:column;gap:12px}nav{padding:12px 20px}nav button{white-space:nowrap}article,aside{padding:18px}.eyebrow{font-size:9px}h1{font-size:31px}}
+[hidden]{display:none!important}
+main{overflow-wrap:anywhere}pre{max-width:100%;overflow-wrap:anywhere}header>div{min-width:0}@media(max-width:360px){header{flex-wrap:wrap}header .tag{max-width:none}h1{font-size:29px}.line{padding:14px}button{max-width:100%}}
+pre{white-space:pre-wrap;word-break:break-word}
+main.setup{max-width:720px;margin:2rem auto;padding:0 1rem;line-height:1.5}main.setup input:not([type=checkbox]){max-width:100%}
+
+.line.click{cursor:pointer}.line.click:hover{background:var(--wash)}.line.hit{border-left:4px solid #e0a800}.tag.warn{background:#fde8e0;color:#a03a14}.tag.ok{background:#e1f4e6;color:#1d6b35}
+main .tag{display:inline-block;margin:2px 4px 2px 0;padding:1px 9px;border-radius:10px;background:var(--wash);color:var(--teal);font-size:12.5px;font-weight:600}main .tag.warn{background:#fde8e0;color:#a03a14}main .tag.ok{background:#e1f4e6;color:#1d6b35}
+
+.team-bar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+.chip{border:1px solid var(--line,#ccc);background:#fff;border-radius:999px;padding:4px 10px;cursor:pointer;font:inherit}
+.chip.sel{border-color:#2456a6;background:#eaf1fb}
+.chip.absent{opacity:.65}
+.chip-toggle{border:none;background:none;cursor:pointer;font-size:14px;padding:2px}
+.team-note{color:#666;margin-left:auto}
+select[data-task-re]{display:inline-block;width:auto;margin:0 0 0 6px;padding:4px 8px;min-height:0}
+.line p button[data-task-done]{margin:0 0 0 6px;min-height:0;padding:4px 10px}
+.line p button[data-sh-open]{margin:0;min-height:0;padding:4px 10px}
+</style></head><body><header><div><span class="eyebrow">DEMO LOCAL · DATOS FICTICIOS</span><h1>Expedient</h1><p>Preparar. Revisar. Asignar.</p></div><span class="tag">Sin conexión externa</span></header><nav id="nav"></nav><p id="message" role="status" hidden></p><section id="workspace-bar" class="line" hidden><span>La persona activa se elige en la barra de equipo de cada pantalla (filtro ficticio, no inicio de sesión).</span><button data-workspace="save">Guardar espacio en servidor</button><button data-workspace="load">Recargar espacio del servidor</button><p id="workspace-status" role="status"></p><p>Servidor de demostración solo localhost. Todos sus usuarios locales tienen acceso al mismo espacio. No es un control de permisos.</p></section><main id="content"></main><input type="file" id="csvfile" accept=".csv" hidden><footer>Demostración de flujo documental. No presenta declaraciones, no envía correos y no valida clasificación aduanera. Todo lo que añadas se guarda en este navegador.</footer><script>const C=(()=>{const VERSION='0.1.0';
+const uid=()=>globalThis.crypto.randomUUID();
+function blank(){return {version:VERSION,cases:[],notices:[],drafts:[],knowledge:[],history:[],team:[]};}
+
+// Equipo ficticio de la demo, «barra de personas»:
+// persona, rol y ausencia. La persona con rol Coordinador ve todo; el resto filtra su bandeja.
+function defaultTeam(){return [{id:'marta',name:'Marta Vela',role:'Coordinador',absent:false},{id:'iker',name:'Iker Sala',role:'Operador',absent:false},{id:'lucia',name:'Lucía Prats',role:'Operador',absent:true}];}
+function ensureTeam(state){if(!Array.isArray(state.team)||!state.team.length)state.team=defaultTeam();return state.team;}
+function personById(state,id){return ensureTeam(state).find(p=>p.id===id)||null;}
+function setAbsent(state,id,absent){const p=personById(state,id);if(!p)throw Error('PERSONA_DESCONOCIDA');p.absent=absent===true;return p;}
+function openCasesOf(state,name){return state.cases.filter(c=>c.agent===name&&c.status!=='draft').length;}
+function newCase(title,provider){return {id:uid(),title:title.trim(),provider,created:new Date().toISOString(),status:'draft',agent:'',reviewedAt:'',lines:[],documents:[],notes:'',expectedValue:'',expectedNet:'',audit:[]};}
+function audit(c,action){c.audit.push({at:new Date().toISOString(),action});}
+function invalidate(c){if(c.status!=='draft')audit(c,'Edición: revisión anterior invalidada');c.status='draft';c.reviewedAt='';c.agent='';}
+function totals(c){return c.lines.reduce((a,l)=>({value:a.value+Number(l.value||0),net:a.net+Number(l.net||0)}),{value:0,net:0});}
+function issues(c){const x=[];if(c.preparation?.issues?.length)x.push(...c.preparation.issues);if(c.preparation?.needsReconciliation)x.push('Datos editados tras preparación: volver a conciliar desde el evento fuente.');if(!c.lines.length)x.push('Añade al menos una línea.');const t=totals(c);if(c.expectedValue===''||!Number.isFinite(Number(c.expectedValue))||Number(c.expectedValue)<0)x.push('Indica el valor total esperado.');else if(Math.abs(t.value-Number(c.expectedValue))>0.005)x.push('El valor no coincide con el total esperado.');if(c.expectedNet===''||!Number.isFinite(Number(c.expectedNet))||Number(c.expectedNet)<0)x.push('Indica el peso neto esperado.');else if(Math.abs(t.net-Number(c.expectedNet))>0.005)x.push('El peso no coincide con el total esperado.');c.lines.forEach((l,i)=>{if(!l.description.trim())x.push(`Línea ${i+1}: falta descripción.`);if(l.value===null||l.value===''||!Number.isFinite(Number(l.value))||Number(l.value)<0||l.net===null||l.net===''||!Number.isFinite(Number(l.net))||Number(l.net)<0)x.push(`Línea ${i+1}: valor o peso inválido.`);if(!/^\d{6}(\d{2})?(\d{2})?$/.test(l.hs||''))x.push(`Línea ${i+1}: revisa formato HS (6, 8 o 10 dígitos).`);if(!l.confirmed)x.push(`Línea ${i+1}: pendiente de revisión.`);if(!l.source)x.push(`Línea ${i+1}: falta fuente.`);});return x;}
+function propose(line,history){const norm=x=>String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toLowerCase();const hits=history.filter(h=>norm(h.description)===norm(line.description)&&norm(h.material)===norm(line.material));const codes=[...new Set(hits.map(h=>h.hs))];return codes.length===1?{code:codes[0],source:hits.map(h=>h.source).join('; '),status:'proposal'}:{code:'',source:'',status:codes.length?'conflict':'no_evidence'};}
+function review(c){const found=issues(c);if(found.length)throw Error(found.join('\n'));c.status='reviewed';c.reviewedAt=new Date().toISOString();audit(c,'Revisión manual confirmada, solo demostración');}
+function assign(state,c,agent){if(c.status!=='reviewed')throw Error('Revisa el expediente antes de asignar.');if(!agent.trim())throw Error('Elige responsable.');const p=ensureTeam(state).find(x=>x.name===agent);if(!p)throw Error('PERSONA_DESCONOCIDA');if(p.absent)throw Error('PERSONA_AUSENTE');c.agent=agent;c.status='assigned';audit(c,'Asignación local a '+agent);state.notices.push({id:uid(),caseId:c.id,to:agent,text:'Expediente revisado disponible para revisión del responsable',created:new Date().toISOString(),read:false,status:'local_not_sent'});}
+function csv(c){const q=x=>'"'+String(x??'').replaceAll('"','""')+'"';return '\ufeff'+[['DEMO NO DECLARABLE',c.title],['Referencia','Descripción','Material','HS revisado demo','Valor EUR','Peso neto kg','Fuente','Revisión'],...c.lines.map(l=>[l.ref,l.description,l.material,l.hs,l.value,l.net,l.source,l.confirmed?'confirmado demo':'pendiente'])].map(r=>r.map(q).join(';')).join('\r\n');}
+function exportCase(c){return {warning:'DEMO NO DECLARABLE. No validado para ningún sistema aduanero.',version:VERSION,generated:new Date().toISOString(),case:c,totals:totals(c),issues:issues(c)};}
+function parseCsv(text){const rows=[];let row=[],cell='',quote=false;const sep=text.split('\n')[0].includes(';')?';':',';for(let i=0;i<text.length;i++){const ch=text[i];if(ch==='"'){if(quote&&text[i+1]==='"'){cell+='"';i++;}else quote=!quote;}else if(ch===sep&&!quote){row.push(cell);cell='';}else if(ch==='\n'&&!quote){row.push(cell.replace(/\r$/,''));if(row.some(v=>v.trim()))rows.push(row);row=[];cell='';}else cell+=ch;}if(quote)throw Error('CSV con comillas sin cerrar.');if(cell||row.length){row.push(cell.replace(/\r$/,''));rows.push(row);}if(!rows.length)return[];const heads=rows.shift().map(h=>h.trim().replace(/^\ufeff/,'').toLowerCase());const required=['ref','description','material','value','net','source'];if(required.some(k=>!heads.includes(k)))throw Error('Columnas obligatorias: '+required.join(', '));return rows.map(r=>{const l=Object.fromEntries(heads.map((h,i)=>[h,r[i]||'']));if(!/^\d+(\.\d+)?$/.test(l.value)||!/^\d+(\.\d+)?$/.test(l.net))throw Error('Usa números positivos con punto decimal, sin miles.');return {id:uid(),ref:l.ref,description:l.description,material:l.material,value:Number(l.value),net:Number(l.net),source:l.source,hs:'',confirmed:false};});}
+function sample(){const s=blank();s.history=[{description:'Lápiz de grafito con mina fija enfundada',material:'Madera y grafito',hs:'96091010',source:'Candidato NC8 UE 2026, grafito enfundado, no validación legal: https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=OJ:L_202501926'}];s.knowledge=[{id:uid(),title:'Procedimiento de demostración',body:'Este contenido es inventado. Revisar la fuente, los totales y las líneas antes de asignar. No es un procedimiento aduanero.',source:'Documento ficticio de aprendizaje',date:'2026-11-23'}];const c=newCase('Expediente de demostración 001','Formato genérico');c.expectedValue=120;c.expectedNet=15;c.lines=[{id:uid(),ref:'DEMO-A',description:'Lápiz de grafito con mina fija enfundada',material:'Madera y grafito',hs:'',value:120,net:15,source:'Factura ficticia, fila 1',confirmed:false}];audit(c,'Creado con datos sintéticos');s.cases.push(c);return s;}
+
+return {VERSION,uid,blank,newCase,audit,invalidate,totals,issues,propose,review,assign,csv,exportCase,parseCsv,sample,defaultTeam,ensureTeam,personById,setAbsent,openCasesOf};})();
+function integrationUI({host,esc,initialPreview,onImport,onKnowledge,onAnalysis}){
+ let status=null,results={messages:[],files:[]},analysis='',preview=initialPreview||'';
+ const hosted=false;
+ async function api(path,options){if(!hosted)throw Error('Abre el proyecto con npm start en localhost. El HTML autónomo no hace peticiones.');const r=await fetch(path,{...options,credentials:'same-origin',redirect:'error'});const j=await r.json();if(!r.ok)throw Error(j.error||'Error del servidor');return j;}
+ function render(){host.innerHTML=`<h2>Conexiones opcionales</h2><div class="notice">${!hosted?'HTML autónomo: red bloqueada. Para probar integración usa el servidor local.':status?.mock?'SIMULACIÓN: datos inventados, sin Microsoft ni Claude real.':'Servidor local. Consultas manuales y receptor automático opcional, desactivado por defecto. Nunca envía correo.'}</div><p>El estado solo se obtiene al comprobar. ${(location.protocol==='http:'&&['localhost','127.0.0.1'].includes(location.hostname))?'Para conectar tus cuentas: <a href="/setup">pantalla de configuración local</a> (guarda .env fuera de Git).':'Esta versión offline no se conecta a cuentas: usa la app Node (npm start) para eso.'}</p><button data-int="status">Comprobar servidor local</button>${status?`<p>Microsoft: ${status.mock?'simulado':status.graphConfigured?(status.authenticated?'sesión iniciada':'requiere sesión'):'desactivado'}. Claude: ${status.claude.ready?'disponible: '+esc(status.claude.model):'desactivado'}.</p><p>Receptor automático: ${status.receiver?.enabled?esc(status.receiver.state)+' · intervalo '+esc(status.receiver.intervalMinutes)+' min':'desactivado'}. Configuración y límites en docs/RECEIVER.md. Para ver entradas nuevas, recarga el espacio antes de editar.</p>${status.graphConfigured&&!status.authenticated?'<a href="/auth/login">Iniciar sesión Microsoft autorizada</a>':''}<div class="actions"><button data-int="messages">Consultar 10 correos</button><button data-int="files">Consultar 20 archivos raíz</button></div>`:''}<h3>Correo, selección manual</h3>${results.messages.map((m,i)=>`<section class="line"><h4>${esc(m.subject)}</h4><p>${esc(m.bodyPreview)}</p><small>${esc(m.receivedDateTime)} · ${esc(m.id)}</small><p>Vista previa, no correo completo ni adjuntos.</p><button data-int="import" data-index="${i}">Crear expediente desde esta vista previa</button></section>`).join('')||'<p>Sin consulta.</p>'}<h3>OneDrive, metadatos</h3>${results.files.map((f,i)=>`<section class="line"><strong>${esc(f.name)}</strong><p>${esc(f.lastModifiedDateTime)} · ${esc(f.id)}</p><p>No se descarga al listar. Solo TXT pequeños, seleccionados manualmente.</p>${f.name?.toLowerCase().endsWith('.txt')?`<button data-int="knowledge-import" data-index="${i}">Leer TXT y añadir a conocimiento</button>`:''}</section>`).join('')||'<p>Sin consulta.</p>'}<h3>Análisis Claude opcional</h3><p>Solo se transmite el texto que ves debajo, nunca todo el expediente en segundo plano. No modifica HS ni confirma revisión. El resultado queda como propuesta sin aplicar. Una API puede generar coste: máximo 12.000 caracteres y el límite de salida del servidor; no es un límite monetario diario.</p><label>Texto exacto para revisar<textarea id="analysis-input" maxlength="12000">${esc(preview)}</textarea></label><label class="check"><input id="analysis-consent" type="checkbox">Autorizo esta transmisión y su posible coste, o confirmo la prueba sintética si está en simulación.</label><button data-int="analyze">Analizar texto revisado</button>${analysis?`<section class="line"><h4>Propuesta, revisión humana pendiente</h4><pre style="white-space:pre-wrap">${esc(analysis)}</pre></section>`:''}<p id="integration-message" role="status"></p><h3>Pendiente</h3><p>Motores específicos de proveedores, formatos PDF/Office, indexación masiva, búsqueda semántica, autenticación/roles de producción y envío externo de avisos. No están terminados por mostrar conexiones. No hay permisos de escritura o envío.</p>`;}
+ host.addEventListener('input',capture);function capture(e){if(e.target.id==='analysis-input')preview=e.target.value;}
+ async function click(e){const b=e.target.closest('[data-int]');if(!b)return;b.disabled=true;try{const a=b.dataset.int;if(a==='status')status=await api('/api/status');if(a==='messages')results.messages=(await api('/api/graph/messages')).items;if(a==='files')results.files=(await api('/api/graph/files')).items;if(a==='knowledge-import'){const f=results.files[Number(b.dataset.index)],doc=await api('/api/graph/text?id='+encodeURIComponent(f.id));onKnowledge(doc);preview=doc.text;}if(a==='import'){const m=results.messages[Number(b.dataset.index)];onImport(m,status.mock);preview=m.bodyPreview;}if(a==='analyze'){preview=host.querySelector('#analysis-input').value;if(!host.querySelector('#analysis-consent').checked)throw Error('Confirma el texto, transmisión y posible coste antes de continuar.');if(!status?.claude.ready)throw Error('Claude no está habilitado y autorizado en el servidor.');const j=await api('/api/claude/analyze',{method:'POST',headers:{'content-type':'application/json','x-csrf-token':status.csrf},body:JSON.stringify({text:preview,confirm:true})});analysis=j.text;onAnalysis?.(j);}render();}catch(err){const out=host.querySelector('#integration-message');if(out)out.textContent=err.message;}finally{b.disabled=false;}}
+ host.addEventListener('click',click);render();return ()=>{host.removeEventListener('click',click);host.removeEventListener('input',capture);};
+}
+
+const S=(()=>{// Envíos: agrupa correos por envío, mantiene una ficha viva y un resumen con fuente.
+// Lógica pura (sin red): la usan el servidor, el navegador y las pruebas.
+// Reglas deterministas. Una IA opcional solo podría PROPONER; esta lógica comprueba referencias.
+
+const SHIPMENTS_VERSION = 1;
+const GESTION_KINDS = new Set(['dua_presentado', 'subsanacion', 'documentacion', 'pedido_matriculas', 'gestion']);
+
+const KIND_LABEL = {
+  rechazo: 'Rechazo de aduana recibido',
+  dua_presentado: 'DUA presentado',
+  subsanacion: 'Subsanación enviada',
+  levante: 'Levante / autorización recibida',
+  matriculas: 'Matrículas recibidas',
+  correccion: 'Corrección de datos recibida',
+  entrega: 'Entrega confirmada',
+  documentacion: 'Documentación',
+  pedido_matriculas: 'Matrículas solicitadas',
+  gestion: 'Gestión nuestra',
+  info: 'Información recibida'
+};
+
+function blankShipments() {
+  return { version: SHIPMENTS_VERSION, items: [], mails: [], pending: [], ownDomains: [] };
+}
+function ensure(state) {
+  if (!state.shipments || state.shipments.version !== SHIPMENTS_VERSION) state.shipments = blankShipments();
+  for (const sh of state.shipments.items) sh.tasks ||= [];
+  return state.shipments;
+}
+
+const norm = s => String(s ?? '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+const plateKey = s => String(s).toUpperCase().replace(/[^A-Z0-9]/g, '');
+const num = s => Number(String(s).replace(/\./g, '').replace(',', '.'));
+const domainOf = a => String(a || '').toLowerCase().split('@').pop().trim();
+const ts = d => Date.parse(d) || 0;
+
+const ATT_LABEL = { leido: 'leído', sin_texto: 'sin texto: no leído, posible escaneo', demasiado_grande: 'demasiado grande: no leído', no_soportado: 'contenido no leído', protegido: 'PDF con clave: no leído', protegido: 'PDF con clave: no leído', error: 'no se pudo leer', leido_ocr: 'leído por OCR, NO verificado: confirma con el original', ocr_no_disponible: 'escaneo: OCR no disponible, no leído' };
+function extract(mail) {
+  const text = `${mail.subject || ''}\n${mail.body || ''}\n${(mail.attachments || []).join(' ')}\n${String(mail.attachmentText || '').slice(0, 60000)}`;
+  const duas = [...new Set((text.match(/\b\d{2}[A-Za-z]{2}\d{10,16}[A-Za-z]?\b/g) || []).map(x => x.toUpperCase()))];
+  const exps = [...new Set([...text.matchAll(/\bEXP[-\s]?(\d{4})[-\s]?(\d{1,3})\b/gi)].map(m => `EXP-${m[1]}-${m[2].padStart(2, '0')}`))];
+  const refs = [...new Set((text.match(/\bTR-\d{3,5}\b/gi) || []).map(x => x.toUpperCase()))];
+  const plates = [...new Set([...text.matchAll(/(?<![A-Za-z]-?)\b(\d{4})[\s-]?([BCDFGHJKLMNPRSTVWXYZ]{3})\b/gi)].map(m => (m[1] + m[2]).toUpperCase()))];
+  const trailers = [...new Set([...text.matchAll(/\bR-?(\d{4})-?([A-Z]{3})\b/gi)].map(m => ('R' + m[1] + m[2]).toUpperCase()))];
+  const b = text.match(/(\d[\d.]*)\s*bultos/i), k = text.match(/(\d[\d.]*(?:,\d+)?)\s*kg\b/i);
+  return { duas, exps, refs, plates, trailers, bultos: b ? num(b[1]) : null, kg: k ? num(k[1]) : null, kind: classify(mail) };
+}
+
+function classify(mail) {
+  const t = norm(`${mail.subject || ''} ${mail.body || ''}`);
+  const out = mail.direction === 'out';
+  if (out && /subsan|reenvi/.test(t)) return 'subsanacion';
+  if (/rechaz|denegad|error en (la )?(declaracion|partida|codigo)/.test(t)) return 'rechazo';
+  if (/subsan|corregid[oa] y reenvi|reenviamos (la )?(declaracion|dua)/.test(t)) return out ? 'subsanacion' : 'info';
+  if (/levante|autorizad[oa] (la )?(salida|declaracion)/.test(t)) return 'levante';
+  if (/dua presentad|declaracion presentad|presentamos (el|la) (dua|declaracion)/.test(t)) return out ? 'dua_presentado' : 'info';
+  if (/entregad[oa] en destino|(ha sido|fue|queda) entregad[oa]|entregad[oa],? gracias/.test(norm(mail.body || ''))) return 'entrega';
+  if (/correccion|corrige|cambia el camion|nueva matricula/.test(t)) return 'correccion';
+  if (/matricula|camion asignado|remolque/.test(t)) return out ? 'pedido_matriculas' : 'matriculas';
+  if (/adjunt|documentacion|documento/.test(t)) return out ? 'documentacion' : 'info';
+  return out ? 'gestion' : 'info';
+}
+
+function openShipments(S) { return S.items.filter(s => s.status !== 'Entregado'); }
+const byNum = (a, b) => (a != null && b != null && a === b);
+
+// Índices en memoria (se reconstruyen si cambia el nº de envíos o correos). Evitan recorrer todo el histórico por cada correo.
+const IDX = new WeakMap();
+function indexOf(S) {
+  let c = IDX.get(S);
+  const put = (m, k, s) => { if (k == null || k === '') return; const a = m.get(k); if (a) a.push(s); else m.set(k, [s]); };
+  if (c && c.itemsRef === S.items && c.mailsRef === S.mails && S.items.length > c.ni) {
+    for (; c.ni < S.items.length; c.ni++) { const s = S.items[c.ni]; c.id.set(s.id, s); put(c.dua, s.dua, s); put(c.exp, s.exp, s); }
+  }
+  if (!c || c.ni !== S.items.length || c.mailsRef !== S.mails || c.itemsRef !== S.items) {
+    c = { ni: S.items.length, nm: 0, mailsRef: S.mails, itemsRef: S.items, id: new Map(), dua: new Map(), exp: new Map(), thread: new Map(), mailId: new Map() };
+    for (const s of S.items) { c.id.set(s.id, s); put(c.dua, s.dua, s); put(c.exp, s.exp, s); }
+    IDX.set(S, c);
+  }
+  for (; c.nm < S.mails.length; c.nm++) indexMail(c, S.mails[c.nm]);
+  return c;
+}
+function indexMail(c, m) {
+  c.mailId.set(m.id, m);
+  if (m.threadId && m.shipmentId) { let t = c.thread.get(m.threadId); if (!t) c.thread.set(m.threadId, t = new Set()); t.add(m.shipmentId); }
+}
+function candidatesFor(S, x, mail) {
+  const found = new Map();
+  const add = (s, how, sure) => { const p = found.get(s.id); if (!p) found.set(s.id, { id: s.id, hows: [how], sure }); else { p.hows.push(how); p.sure = p.sure || sure; } };
+  const ix = indexOf(S);
+  const hit = new Set();
+  for (const d of x.duas) for (const s of ix.dua.get(d) || []) hit.add(s);
+  for (const e of x.exps) for (const s of ix.exp.get(e) || []) hit.add(s);
+  for (const r of x.refs) { const s = ix.id.get(r); if (s) hit.add(s); }
+  const thr = mail.threadId ? ix.thread.get(mail.threadId) : null;
+  if (thr) for (const id of thr) { const s = ix.id.get(id); if (s) hit.add(s); }
+  for (const s of S.items.length > 0 ? [...hit] : []) {
+    if (x.duas.includes(s.dua)) add(s, `número de DUA ${s.dua}`, true);
+    if (x.exps.includes(s.exp)) add(s, `expediente ${s.exp}`, true);
+    if (x.refs.includes(s.id)) add(s, `referencia ${s.id}`, true);
+    if (thr && thr.has(s.id)) add(s, 'misma conversación de correo', true);
+  }
+  if (found.size) return { sure: true, list: [...found.values()] };
+  const weak = new Map();
+  const addW = (s, how) => { const p = weak.get(s.id); if (!p) weak.set(s.id, { id: s.id, hows: [how], sure: false }); else p.hows.push(how); };
+  const open = openShipments(S);
+  if (x.bultos != null && x.kg != null) for (const s of open) if (byNum(x.bultos, s.bultos) && byNum(x.kg, s.kg)) addW(s, `bultos (${x.bultos}) y kilos (${x.kg}) coinciden`);
+  const doms = mail.direction === 'out' ? [...new Set((mail.to || []).map(domainOf))] : [domainOf(mail.from)];
+  for (const dom of doms) if (dom) for (const s of open) if (dom === s.clientDomain || dom === s.providerDomain) addW(s, `${mail.direction === 'out' ? 'destinatario' : 'remitente'} del dominio ${dom}`);
+  for (const s of open) { const pl = [...x.plates, ...x.trailers]; if (pl.length && (s.plates || []).some(p => pl.includes(p.value))) addW(s, 'matrícula ya vista en este envío'); }
+  return { sure: false, list: [...weak.values()] };
+}
+
+function makeEvent(mail, x, shipment) {
+  const kind = x.kind;
+  const side = mail.direction === 'out' && GESTION_KINDS.has(kind) ? 'gestion' : 'info';
+  const label = KIND_LABEL[kind] || KIND_LABEL.info;
+  return {
+    id: 'ev-' + mail.id, date: mail.date, side, kind, rejection: kind === 'rechazo',
+    text: side === 'info' && kind === 'info' ? mail.subject : label,
+    mailId: mail.id,
+    source: `Correo ${fmt(mail.date)} de ${mail.from}: «${mail.subject}»` + (mail.attachmentsInfo?.length ? ' · Adjuntos: ' + mail.attachmentsInfo.map(a => `${a.name} (${ATT_LABEL[a.status] || a.status}${a.ocr && Object.values(a.ocr.hints || {}).some(v => v.length) ? ' · pista OCR sin verificar: ' + Object.values(a.ocr.hints).flat().join(', ') : ''})`).join(', ') : '')
+  };
+}
+
+function applyToShipment(S, mail, x, shipment, how, sure) {
+  mail.shipmentId = shipment.id; mail.how = how; mail.sure = sure;
+  { const c = IDX.get(S); if (c) indexMail(c, mail); }
+  const ev = makeEvent(mail, x, shipment);
+  if (!sure) { ev.text += ' (relación confirmada por ti)'; }
+  // Datos nuevos: nunca se borran los anteriores; si contradicen, se marca corrección.
+  const conflicts = [];
+  for (const [field, val, label] of [['bultos', x.bultos, 'bultos'], ['kg', x.kg, 'kg']]) {
+    if (val != null && shipment[field] != null && val !== shipment[field] && x.kind !== 'rechazo' ) conflicts.push(`${label}: ficha ${shipment[field]}, correo ${val}`);
+  }
+  if (conflicts.length) { shipment.conflicts = [...(shipment.conflicts || []), { mailId: mail.id, date: mail.date, text: conflicts.join('; ') }]; ev.text += ' · dato distinto al de la ficha'; }
+  shipment.plates ||= [];
+  for (const p of [...x.plates.map(v => ({ value: v, role: 'camión' })), ...x.trailers.map(v => ({ value: v, role: 'remolque' }))]) {
+    const sameRole = shipment.plates.filter(q => q.role === p.role);
+    const cur = sameRole.sort((a, b) => ts(b.date) - ts(a.date))[0];
+    if (!cur || cur.value !== p.value) {
+      shipment.plates.push({ ...p, date: mail.date, mailId: mail.id, replaces: cur?.value || null });
+      if (cur) { ev.kind = 'correccion'; ev.text = `Corrección: ${p.role} ${cur.value} pasa a ${p.value}`; ev.corrects = cur.value; }
+    }
+  }
+  shipment.events.push(ev); shipment.events.sort((a, b) => ts(a.date) - ts(b.date));
+  shipment.mailIds = [...new Set([...(shipment.mailIds || []), mail.id])];
+  if (ev.kind === 'entrega') shipment.status = 'Entregado';
+  return ev;
+}
+
+// Entra un correo. Devuelve {status, shipmentId?, candidates?, why}.
+function ingestMail(state, mailIn) {
+  const S = ensure(state);
+  const mail = { attachments: [], ...mailIn };
+  if (!mail.id || !mail.date) throw Error('MAIL_NEEDS_ID_AND_DATE');
+  if (indexOf(S).mailId.has(mail.id)) return { status: 'duplicate', why: 'Este correo ya estaba registrado.' };
+  mail.direction ||= (S.ownDomains || []).includes(domainOf(mail.from)) ? 'out' : 'in';
+  const x = extract(mail);
+  mail.body = String(mail.body || '').slice(0, 20000);
+  mail.facts = { duas: x.duas, exps: x.exps, bultos: x.bultos, kg: x.kg, kind: x.kind };
+  const c = candidatesFor(S, x, mail);
+  const sure = c.list.filter(l => l.sure);
+  const record = () => { S.mails.push(mail); };
+  if (sure.length === 1) {
+    const s = S.items.find(i => i.id === sure[0].id);
+    const how = 'Identificado por ' + sure[0].hows.join(' y ') + (x.bultos != null && byNum(x.bultos, s.bultos) && byNum(x.kg, s.kg) ? '; bultos y kilos también coinciden' : '') + '.';
+    record(); applyToShipment(S, mail, x, s, how, true);
+    return { status: 'linked', shipmentId: s.id, why: how, sure: true };
+  }
+  if (sure.length > 1) {
+    mail.shipmentId = null; record();
+    const p = { mailId: mail.id, candidates: sure.map(l => l.id), why: 'Referencias contradictorias: apuntan a ' + sure.map(l => l.id).join(' y ') + '. Elige tú.' };
+    S.pending.push(p); return { status: 'pending', ...p };
+  }
+  mail.shipmentId = null; record();
+  if (!c.list.length) {
+    if (!x.duas.length && !x.exps.length && !x.refs.length && !x.plates.length) { mail.ignored = true; return { status: 'ignored', why: 'No coincide con ningún envío, cliente ni proveedor.' }; }
+    const p = { mailId: mail.id, candidates: [], why: 'Trae referencias, pero ningún envío conocido las tiene. Revísalo o crea el envío.' };
+    S.pending.push(p); return { status: 'pending', ...p };
+  }
+  const p = { mailId: mail.id, candidates: c.list.map(l => l.id), hints: Object.fromEntries(c.list.map(l => [l.id, l.hows])),
+    why: (x.kind === 'rechazo' ? 'Rechazo sin DUA ni expediente. ' : 'Sin referencia exacta. ') + 'Posible coincidencia, no es segura (' + c.list.map(l => l.id + ': ' + l.hows.join(', ')).join(' | ') + '). Otros envíos podrían compartir esos datos.' };
+  S.pending.push(p); return { status: 'pending', ...p };
+}
+
+function confirmPending(state, mailId, shipmentId, via = '') {
+  const S = ensure(state);
+  const i = S.pending.findIndex(p => p.mailId === mailId);
+  if (i < 0) throw Error('NOT_PENDING');
+  const mail = S.mails.find(m => m.id === mailId);
+  if (shipmentId === null) { S.pending.splice(i, 1); mail.ignored = true; mail.how = 'Descartado por ti.'; return { discarded: true }; }
+  const s = S.items.find(s => s.id === shipmentId);
+  if (!s) throw Error('UNKNOWN_SHIPMENT');
+  const x = extract(mail);
+  S.pending.splice(i, 1);
+  applyToShipment(S, mail, x, s, via === 'ai' ? 'Confirmado por ti a partir de una sugerencia de IA (no verificada).' : 'Confirmado por ti.', false);
+  return { shipmentId };
+}
+
+// La IA solo PROPONE. Se valida contra los envíos abiertos; nunca asigna ni cambia el estado del envío.
+function attachProposal(state, mailId, prop) {
+  const S = ensure(state);
+  const p = S.pending.find(p => p.mailId === mailId);
+  if (!p || !prop || prop.error) return false;
+  const ids = S.items.filter(s => s.status !== 'Entregado').map(s => s.id);
+  const id = prop.shipmentId === null ? null : String(prop.shipmentId);
+  if (id !== null && !ids.includes(id)) return false;
+  p.ai = { shipmentId: id, confidence: ['alta', 'media', 'baja'].includes(prop.confidence) ? prop.confidence : 'baja', reason: String(prop.reason || '').slice(0, 300), model: String(prop.model || '').slice(0, 80), simulated: !!prop.simulated, outsideRules: id !== null && !p.candidates.includes(id), unverified: true };
+  return true;
+}
+
+function addShipment(state, d) {
+  const S = ensure(state);
+  const id = String(d.id || '').trim();
+  if (!id) throw Error('SHIPMENT_ID_REQUIRED');
+  if (indexOf(S).id.has(id)) throw Error('SHIPMENT_EXISTS');
+  const s = { id, route: d.route || '', cargo: d.cargo || '', client: d.client || '', provider: d.provider || '', clientDomain: String(d.clientDomain || '').toLowerCase(), providerDomain: String(d.providerDomain || '').toLowerCase(),
+    exp: d.exp ? extract({ subject: d.exp }).exps[0] || d.exp : '', dua: String(d.dua || '').toUpperCase(), bultos: d.bultos != null && d.bultos !== '' ? Number(d.bultos) : null, kg: d.kg != null && d.kg !== '' ? Number(d.kg) : null,
+    status: 'Abierto', events: [], mailIds: [], plates: [], created: d.created || new Date().toISOString() };
+  S.items.push(s);
+  // Reevalúa correos pendientes que ahora puedan ser identificables con certeza.
+  for (const p of [...S.pending]) {
+    const m = indexOf(S).mailId.get(p.mailId); if (!m) continue;
+    const txt = (m.subject + ' ' + m.body).toUpperCase();
+    if (!((s.dua && txt.includes(s.dua)) || (s.exp && txt.includes(String(s.exp).toUpperCase())) || txt.includes(s.id.toUpperCase()))) continue;
+    const x = extract(m), cand = candidatesFor(S, x, m);
+    const sure = cand.list.filter(l => l.sure);
+    if (sure.length === 1) { S.pending = S.pending.filter(q => q !== p); applyToShipment(S, m, x, indexOf(S).id.get(sure[0].id), 'Identificado por ' + sure[0].hows.join(' y ') + ' al crear el envío.', true); }
+  }
+  return s;
+}
+
+function summarize(s) {
+  const last = side => s.events.filter(e => e.side === side).sort((a, b) => ts(b.date) - ts(a.date))[0] || null;
+  const lastGestion = last('gestion'), lastInfo = last('info');
+  const rej = s.events.filter(e => e.rejection).sort((a, b) => ts(b.date) - ts(a.date))[0] || null;
+  const resolved = rej && s.events.some(e => ts(e.date) > ts(rej.date) && (e.side === 'gestion' || e.kind === 'levante'));
+  return { lastGestion, lastInfo, rejectionOpen: !!rej && !resolved, rejection: rej,
+    plateNow: ['camión', 'remolque'].map(r => (s.plates || []).filter(p => p.role === r).sort((a, b) => ts(b.date) - ts(a.date))[0]).filter(Boolean) };
+}
+
+function fmt(d) { try { return new Date(d).toLocaleString('es-ES', { timeZone: 'Europe/Madrid', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }).replace(',', ''); } catch { return d; } }
+
+// Búsqueda: coincidencia exacta (DUA, expediente, matrícula, referencia) y por palabras.
+const HAY = new WeakMap();
+const clean = t => norm(t).replace(/[^a-z0-9ñ ]/g, ' ');
+function hayOf(s, m) {
+  let mh = HAY.get(m);
+  if (mh === undefined) { mh = clean([m.subject, m.body, m.from, (m.attachments || []).join(' '), m.attachmentText || ''].join(' ')); HAY.set(m, mh); }
+  let sh = HAY.get(s); const key = [s.id, s.exp, s.dua, s.client, s.provider].join(' ');
+  if (!sh || sh.key !== key) { sh = { key, h: clean(key) }; HAY.set(s, sh); }
+  return sh.h + ' ' + mh;
+}
+function search(state, q) {
+  const S = ensure(state);
+  const raw = String(q || '').trim();
+  if (!raw) return null;
+  const x = extract({ subject: raw, body: '' });
+  const words = norm(raw).replace(/[^a-z0-9ñ ]/g, ' ').split(/\s+/).filter(w => w.length > 1 && !['de', 'del', 'la', 'el', 'los', 'las', 'un', 'una', 'que', 'en', 'con'].includes(w));
+  const out = [];
+  for (const s of S.items) {
+    const exact = [];
+    if (x.duas.includes(s.dua)) exact.push('DUA');
+    if (x.exps.includes(s.exp)) exact.push('expediente');
+    if (x.refs.includes(s.id)) exact.push('referencia');
+    const hits = [];
+    const idQuery = x.duas.length || x.exps.length || x.refs.length;
+    for (const id of idQuery ? [] : s.mailIds) {
+      const m = indexOf(S).mailId.get(id);
+      if (!m) continue;
+      const hay = hayOf(s, m);
+      const hayCompact = hay.replace(/ /g, '');
+      const plates = x.plates.concat(x.trailers);
+      const okPlates = plates.every(p => hayCompact.includes(norm(p)));
+      const plateParts = new Set(plates.flatMap(p => [p.slice(0, 4).toLowerCase(), p.slice(-3).toLowerCase(), p.toLowerCase()]));
+      const rest = words.filter(w => !plateParts.has(w) && !/^r$/.test(w));
+      if (okPlates && rest.every(w => hay.includes(w.length > 4 ? w.replace(/(es|s)$/, '') : w))) hits.push(m.id);
+    }
+    const exactHit = exact.length > 0;
+    if (exactHit || hits.length) out.push({ shipmentId: s.id, exact, hits: exactHit ? s.mailIds : hits, onlyIdentifier: exactHit });
+  }
+  return out;
+}
+
+function stats(state) {
+  const S = ensure(state);
+  return { shipments: S.items.length, mails: S.mails.length, pending: S.pending.length,
+    openRejections: S.items.filter(s => summarize(s).rejectionOpen).length };
+}
+
+// ---- Datos ficticios para la demo ----
+const own = 'operaciones@empresa.example';
+const DEMO_OWN_DOMAIN = 'empresa.example';
+// ---- Tareas por envío (pendientes internos/externos con vencimiento) ----
+// Una tarea: {id, txt, dir:'ext'|'int', who, due:'YYYY-MM-DD'|'', ts, done, src}. Las externas esperan respuesta de cliente/proveedor;
+// las internas son trabajo del equipo. Los correos por clasificar NO son tareas: siguen en Envíos → Pendientes.
+function dueLabel(due, ref = new Date()) {
+  if (!due) return '';
+  const [y, m, d] = due.split('-').map(Number);
+  const n = Math.round((new Date(y, m - 1, d) - new Date(ref.getFullYear(), ref.getMonth(), ref.getDate())) / 86400000);
+  return n < 0 ? 'vencida ' + (-n) + 'd' : n === 0 ? 'HOY' : n === 1 ? 'mañana' : 'en ' + n + 'd';
+}
+function shipmentOf(state, shipmentId) { const sh = ensure(state).items.find(x => x.id === shipmentId); if (!sh) throw Error('UNKNOWN_SHIPMENT'); return sh; }
+function addTask(state, shipmentId, { txt = '', dir = 'int', who = '', due = '', src = 'manual' } = {}) {
+  const sh = shipmentOf(state, shipmentId);
+  txt = String(txt).trim();
+  if (!txt || txt.length > 240) throw Error('INVALID_TASK');
+  if (!['ext', 'int'].includes(dir)) throw Error('INVALID_TASK_DIR');
+  if (due && !/^\d{4}-\d{2}-\d{2}$/.test(due)) throw Error('INVALID_TASK_DUE');
+  const t = { id: 'T-' + Math.random().toString(36).slice(2, 8), txt, dir, who: String(who || ''), due: String(due || ''), ts: new Date().toISOString(), done: '', src: String(src || 'manual') };
+  sh.tasks.push(t); return t;
+}
+function completeTask(state, shipmentId, taskId) {
+  const t = (shipmentOf(state, shipmentId).tasks || []).find(x => x.id === taskId);
+  if (!t) throw Error('UNKNOWN_TASK');
+  if (!t.done) t.done = new Date().toISOString();
+  return t;
+}
+function assignTask(state, shipmentId, taskId, who) {
+  const t = (shipmentOf(state, shipmentId).tasks || []).find(x => x.id === taskId);
+  if (!t) throw Error('UNKNOWN_TASK');
+  t.who = String(who || ''); return t;
+}
+function assignShipment(state, shipmentId, who) { const sh = shipmentOf(state, shipmentId); sh.assignee = String(who || ''); return sh; }
+function openTasksFromItems(items) {
+  const out = [];
+  for (const sh of items || []) for (const t of sh.tasks || []) if (!t.done) out.push({ shipmentId: sh.id, route: sh.route, client: sh.client, assignee: sh.assignee || '', task: t });
+  return out;
+}
+function openTasks(state) { return openTasksFromItems(ensure(state).items); }
+// Alcance de los recuentos en modo servidor: se consultan TODOS los envíos abiertos (tope 200), no solo la página en pantalla.
+// El aviso se muestra en la propia vista cuando hay paginación o tope, para que nadie crea ver el total si no es así.
+function taskScopeNote(loadedOpen, total) {
+  const n = Number(loadedOpen) || 0, t = Number(total) || 0;
+  if (n >= 200) return 'Recuento sobre los primeros 200 envíos abiertos (tope de consulta): puede faltar alguno. Los entregados no se incluyen.';
+  if (t > n) return 'Recuento sobre ' + n + ' envíos abiertos de ' + t + ' en total. Los entregados no se incluyen.';
+  return 'Recuento sobre los ' + n + ' envíos abiertos. Los entregados no se incluyen.';
+}
+function staleDays(sh, ref = new Date()) {
+  const last = sh.events && sh.events.length ? sh.events[sh.events.length - 1].date : sh.created;
+  const t = new Date(last); return isNaN(t) ? 0 : Math.max(0, Math.floor((ref - t) / 86400000));
+}
+// Avisos: inactividad (>=4 días sin movimiento) y ETA próxima (<=7 días) sin borrador registrado.
+// La ETA solo se evalúa cuando el dato es explícito en la ficha (campo eta); nunca se inventa.
+function riskFlags(sh, ref = new Date()) {
+  const f = [];
+  if (sh.status === 'Entregado') return f;
+  const sd = staleDays(sh, ref);
+  if (sd >= 4) f.push('Sin movimiento desde hace ' + sd + ' días');
+  if (sh.eta && /^\d{4}-\d{2}-\d{2}$/.test(sh.eta)) {
+    const [y, m, d] = sh.eta.split('-').map(Number);
+    const n = Math.round((new Date(y, m - 1, d) - new Date(ref.getFullYear(), ref.getMonth(), ref.getDate())) / 86400000);
+    const hasDraft = (sh.events || []).some(e => /borrador/i.test((e.kind || '') + ' ' + (e.text || '')));
+    if (n <= 7 && !hasDraft) f.push('ETA ' + (n < 0 ? 'vencida hace ' + (-n) + 'd' : n === 0 ? 'HOY' : 'en ' + n + 'd') + ' sin borrador registrado');
+  }
+  return f;
+}
+
+function demoState() {
+  const state = { shipments: blankShipments() };
+  state.shipments.ownDomains = [DEMO_OWN_DOMAIN];
+  const base = [
+    { id: 'TR-0412', route: 'Depósito Valencia → Depósito Zaragoza', cargo: 'Camión, 18 palés', client: 'Cliente Norte S.L.', provider: 'Transportes Ejemplo Sur', clientDomain: 'clientenorte.example', providerDomain: 'ejemplosur.example', exp: 'EXP-2611-07', dua: '26ES0000123456', bultos: 18, kg: 9450 },
+    { id: 'TR-0415', route: 'Depósito Valencia → Depósito Madrid', cargo: 'Camión, 12 palés', client: 'Cliente Norte S.L.', provider: 'Fletes Demo Centro', clientDomain: 'clientenorte.example', providerDomain: 'fletesdemo.example', exp: 'EXP-2611-09', dua: '26ES0000234567', bultos: 12, kg: 7800 },
+    { id: 'TR-0398', route: 'Depósito Bilbao → Depósito Sevilla', cargo: "Contenedor 40'", client: 'Importaciones Modelo S.A.', provider: 'Transportes Ejemplo Sur', clientDomain: 'modelo.example', providerDomain: 'ejemplosur.example', exp: 'EXP-2611-03', dua: '26ES0000345678', bultos: 240, kg: 21300 },
+    { id: 'TR-0421', route: 'Depósito Valencia → Depósito Barcelona', cargo: 'Camión, 12 palés', client: 'Importaciones Modelo S.A.', provider: 'Fletes Demo Centro', clientDomain: 'modelo.example', providerDomain: 'fletesdemo.example', exp: 'EXP-2611-11', dua: '26ES0000456789', bultos: 12, kg: 7800 }
+  ];
+  for (const d of base) addShipment(state, { ...d, created: '2026-11-19T08:00:00+01:00' });
+  DEMO_HISTORY.forEach(m => ingestMail(state, m));
+  // Personas asignadas y tareas ficticias con vencimientos explícitos (datos de la demo, nada deducido).
+  const seed = (id, who, eta, tasks) => {
+    const sh = state.shipments.items.find(x => x.id === id);
+    sh.assignee = who; if (eta) sh.eta = eta;
+    for (const [txt, dir, due, done] of tasks) sh.tasks.push({ id: 'T-' + id + '-' + (sh.tasks.length + 1), txt, dir, who, due, ts: '2026-11-26T18:00:00+01:00', done: done || '', src: 'demo' });
+  };
+  seed('TR-0412', 'Iker Sala', '2026-11-28', [
+    ['Confirmar a Cliente Norte la recepción de la matrícula corregida (camión 4321 KLM)', 'ext', '2026-11-27'],
+    ['Preparar borrador DUA con la matrícula corregida', 'int', '2026-11-28']
+  ]);
+  seed('TR-0415', 'Iker Sala', '2026-11-28', [
+    ['Confirmar a Fletes Demo Centro la recepción de las matrículas (camión 9876 PQR)', 'ext', '2026-11-26'],
+    ['Revisar el rechazo de la declaración 26ES0000123456 (código de partida)', 'int', '2026-11-27']
+  ]);
+  seed('TR-0421', 'Lucía Prats', '2026-12-02', [
+    ['Preparar borrador DUA', 'int', '2026-11-30'],
+    ['Confirmar ventana de entrega con Importaciones Modelo', 'ext', '']
+  ]);
+  seed('TR-0398', 'Marta Vela', '', [
+    ['Confirmación de entrega enviada a Importaciones Modelo', 'ext', '2026-11-21', '2026-11-21T15:00:00+01:00']
+  ]);
+  return state;
+}
+const DEMO_HISTORY = [
+  { id: 'd1', threadId: 'th-412', from: 'ana@clientenorte.example', subject: 'Carga TR-0412 martes', date: '2026-11-24T09:12:00+01:00', body: 'Confirmamos carga el martes a las 8:00. Os mandamos matrículas en cuanto las tengamos.' },
+  { id: 'd2', threadId: 'th-412', from: 'luis@ejemplosur.example', subject: 'RE: Carga TR-0412 martes', date: '2026-11-25T17:30:00+01:00', body: 'Matrículas del camión: 1234 BCD. Remolque: R-5678-BBC.', attachments: ['matriculas_TR-0412.xlsx'] },
+  { id: 'd3', threadId: 'th-412', from: own, subject: 'DUA presentado TR-0412', date: '2026-11-25T12:00:00+01:00', body: 'DUA presentado a aduana: 26ES0000123456.', attachments: ['DUA_presentado.pdf'] },
+  { id: 'd4', threadId: 'th-412', from: 'luis@ejemplosur.example', subject: 'RE: Carga TR-0412 martes', date: '2026-11-26T08:05:00+01:00', body: 'CORRECCIÓN: el camión cambia. Nueva matrícula del camión: 4321 KLM. El remolque sigue igual.' },
+  { id: 'd5', threadId: 'th-415', from: 'ana@clientenorte.example', subject: 'TR-0415 salida jueves', date: '2026-11-25T10:00:00+01:00', body: 'Necesitamos las matrículas antes del jueves a mediodía.' },
+  { id: 'd6', threadId: 'th-398', from: 'luis@ejemplosur.example', subject: 'Matrículas contenedor TR-0398', date: '2026-11-19T14:15:00+01:00', body: 'Adjunto escaneo con matrículas y albarán.', attachments: ['escaneo_001.pdf'] },
+  { id: 'd7', threadId: 'th-398', from: 'pedro@modelo.example', subject: 'RE: Matrículas contenedor TR-0398', date: '2026-11-21T12:00:00+01:00', body: 'Entregado en destino, gracias.' },
+  { id: 'd8', threadId: 'th-421', from: own, subject: 'Documentación TR-0421', date: '2026-11-26T10:30:00+01:00', body: 'Enviada la documentación del envío TR-0421 a aduana.', attachments: ['documentacion_TR-0421.pdf'] }
+];
+// Correos que "llegan" durante la demostración (ficticios).
+const DEMO_INBOX = [
+  { id: 'n1', threadId: 'th-415', from: 'marta@fletesdemo.example', subject: 'TR-0415 matrículas', date: '2026-11-26T17:02:00+01:00', body: 'Camión asignado: 9876 PQR. Remolque: R-1122-CDD.' },
+  { id: 'n2', threadId: 'th-x1', from: 'ana@clientenorte.example', subject: 'Papeles de la carga del jueves', date: '2026-11-26T17:10:00+01:00', body: '¿Tenéis ya los papeles de la carga del jueves?' },
+  { id: 'n3', threadId: 'th-x2', from: 'aduana@aviso.example', subject: 'Rechazo de declaración', date: '2026-11-26T17:20:00+01:00', body: 'Rechazada la declaración 26ES0000123456: error en el código de la partida. 18 bultos, 9.450 kg.' },
+  { id: 'n4', threadId: 'th-x3', from: 'aduana@aviso.example', subject: 'Rechazo de declaración', date: '2026-11-26T17:25:00+01:00', body: 'Rechazada una declaración por falta de documento de acompañamiento. 12 bultos, 7.800 kg.' },
+  { id: 'n5', threadId: 'th-x2', from: own, subject: 'RE: Rechazo de declaración 26ES0000123456', date: '2026-11-26T17:40:00+01:00', body: 'Subsanación: corregido el código de partida y reenviamos la declaración 26ES0000123456.' },
+  { id: 'n6', threadId: 'th-x4', from: 'curso@formacion.example', subject: 'Curso de verano', date: '2026-11-26T17:15:00+01:00', body: 'Descubre nuestros cursos.' }
+];
+
+return {ensure,blankShipments,demoState,DEMO_INBOX,ingestMail,confirmPending,addShipment,attachProposal,summarize,search,stats,fmt,ATT_LABEL,addTask,completeTask,assignTask,assignShipment,dueLabel,staleDays,openTasks,openTasksFromItems,taskScopeNote,riskFlags};})();
+
+// Pantalla «Envíos»: ficha viva por envío, pendientes de relacionar, búsqueda y alta manual.
+function shipmentsUI({ host, getState, save, esc, msg, demo, ai, remote, team = () => [], taskOp = null }) {
+  const cache = remote ? S.blankShipments() : null;
+  const st = () => (remote ? { shipments: cache } : getState());
+  let tok = 0, moreList = false;
+  let sub = 'list', sel = '', q = '';
+  const tag = (t, c = '') => `<span class="tag ${c}">${esc(t)}</span>`;
+  const sh = id => S.ensure(st()).items.find(s => s.id === id);
+  const mailById = id => S.ensure(st()).mails.find(m => m.id === id);
+  const num = n => (n == null ? '–' : String(Number(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.'));
+  const demoLeft = () => { const x = S.ensure(st()); return x.demo ? S.DEMO_INBOX.length - (x.demoCursor || 0) : 0; };
+
+  function head() {
+    const x = S.ensure(st()), k = remote ? remote.stats : S.stats(st());
+    const btn = (v, label) => `<button class="${sub === v ? 'on' : ''}" data-sh="sub" data-v="${v}">${label}</button>`;
+    return `<h2>Envíos</h2><div class="notice">Cada correo nuevo se suma a la ficha de su envío y actualiza el resumen. Si no se puede relacionar con seguridad, queda en Pendientes para que lo decidas.${x.demo ? ' <strong>Datos ficticios.</strong>' : ''}</div>
+<div class="line">${btn('list', `Envíos (${k.shipments})`)}${btn('pending', `Pendientes (${k.pending})`)}${btn('search', 'Buscar')}${btn('new', 'Nuevo envío')}</div>`;
+  }
+
+  function summary(s) {
+    const m = S.summarize(s);
+    const line = (label, e) => `<p><strong>${label}:</strong> ${e ? `${esc(S.fmt(e.date))} · ${esc(e.text)}<br><small>Fuente: ${esc(e.source)}</small>` : 'ninguna registrada'}</p>`;
+    return `<section class="line" id="summary"><h3>Resumen del envío</h3><p><small>Expediente ${esc(s.exp || '–')} · DUA ${esc(s.dua || '–')} · ${num(s.bultos)} bultos · ${num(s.kg)} kg</small></p>
+${line('Última gestión hecha', m.lastGestion)}${line('Última información recibida', m.lastInfo)}
+${m.rejectionOpen ? tag('Rechazo recibido y sin gestión posterior registrada', 'warn') + '<p><small>Dice «sin gestión registrada», no que nadie lo haya gestionado: solo conoce los correos que han llegado a la app.</small></p>' : ''}</section>`;
+  }
+
+  function card(s) {
+    const m = s.summary || S.summarize(s);
+    return `<section class="line click" data-sh="open" data-id="${esc(s.id)}"><h3>${esc(s.id)} · ${esc(s.route || '')}</h3>
+<small>${esc(s.client)} · ${esc(s.provider)} · Exp. ${esc(s.exp || '–')} · DUA ${esc(s.dua || '–')} · ${num(s.bultos)} bultos · ${num(s.kg)} kg</small><br>
+${tag(s.status)}${m.rejectionOpen ? tag('Rechazo sin gestión posterior', 'warn') : ''}${m.plateNow.map(p => tag(p.role + ' ' + p.value)).join('')}
+<p><small>Última información: ${m.lastInfo ? esc(S.fmt(m.lastInfo.date) + ' · ' + m.lastInfo.text) : 'ninguna'}${m.lastGestion ? '<br>Última gestión: ' + esc(S.fmt(m.lastGestion.date) + ' · ' + m.lastGestion.text) : ''}</small></p></section>`;
+  }
+
+  function list() {
+    const items = S.ensure(st()).items.slice().sort((a, b) => ((b.summary || S.summarize(b)).rejectionOpen - (a.summary || S.summarize(a)).rejectionOpen) || a.id.localeCompare(b.id));
+    const sim = S.ensure(st()).demo ? `<button data-sh="simulate" ${demoLeft() ? '' : 'disabled'}>Simular llegada del siguiente correo (${demoLeft()} por llegar)</button>` : '';
+    if (!items.length) return `<p>Aún no hay envíos. Crea uno en «Nuevo envío»${demo ? ' o carga el ejemplo ficticio' : ''}. Los correos que lleguen se relacionarán con ellos.</p>${demo ? '<button data-sh="demo">Cargar ejemplo ficticio</button>' : ''}`;
+    return sim + items.map(card).join('') + (remote && remote.next ? '<button data-sh="more">Cargar más envíos</button>' : '') + (remote ? `<p><small>Mostrando ${items.length} de ${remote.stats.shipments}.</small></p>` : '');
+  }
+
+  function mailBlock(m, mark) {
+    const ev = (S.ensure(st()).items.find(s => s.id === m.shipmentId)?.events || []).find(e => e.mailId === m.id);
+    return `<div class="line ${mark ? 'hit' : ''}" data-mail-id="${esc(m.id)}"><small>${esc(S.fmt(m.date))} · ${esc(m.from)} · ${m.direction === 'out' ? 'enviado por nosotros' : 'recibido'}</small><br><strong>${esc(m.subject)}</strong><p>${esc(m.body)}</p>${(m.attachments || []).map(a => { const i = (m.attachmentsInfo || []).find(x => x.name === a); return tag('Adjunto: ' + a + (i ? ' · ' + (S.ATT_LABEL[i.status] || i.status) : ''), i && i.status !== 'leido' && i.status !== 'no_soportado' ? 'warn' : undefined); }).join('')}${ev?.corrects ? tag('Corrige un dato anterior (' + ev.corrects + ')', 'warn') : ''}${m.how ? `<p><small>${esc(m.how)}</small></p>` : ''}</div>`;
+  }
+
+  function assigneeRow(s) {
+    const people = team();
+    return `<section class="line"><small>Persona asignada:</small> <select id="ship-assignee" data-sh-id="${esc(s.id)}"><option value="">Sin asignar</option>${people.map(p => `<option value="${esc(p.name)}" ${s.assignee === p.name ? 'selected' : ''} ${p.absent ? 'disabled' : ''}>${esc(p.name)}${p.absent ? ' (ausente)' : ''}</option>`).join('')}</select>${s.assignee && people.find(p => p.name === s.assignee)?.absent ? ' <span class="tag warn">asignada a una persona ausente</span>' : ''}</section>`;
+  }
+  function taskBlock(s) {
+    const people = team();
+    const rows = (s.tasks || []).map(t => `<li>${t.done ? '✓ ' : ''}<strong>${t.dir === 'ext' ? 'externa' : 'interna'}</strong> · ${esc(t.txt)}${t.who ? ' · ' + esc(t.who) : ''}${t.due ? ' · vence ' + esc(t.due) + ' (' + esc(S.dueLabel(t.due)) + ')' : ''}${!t.done && taskOp ? ` <button data-sh="task-done" data-id="${esc(s.id)}" data-task="${esc(t.id)}">Hecha</button>` : ''}</li>`).join('');
+    const flags = S.riskFlags(s);
+    return `${flags.length ? '<div class="notice">' + flags.map(f => '⚠ ' + esc(f)).join('<br>') + '</div>' : ''}
+${assigneeRow(s)}
+<ul>${rows || '<li>Sin tareas registradas.</li>'}</ul>
+${taskOp ? `<details><summary>Nueva tarea</summary><p><input id="task-txt" maxlength="240" placeholder="Descripción de la tarea" size="40"> <select id="task-dir"><option value="int">interna</option><option value="ext">externa (espera a cliente/proveedor)</option></select> <select id="task-who"><option value="">Sin persona</option>${people.map(p => `<option value="${esc(p.name)}" ${p.absent ? 'disabled' : ''}>${esc(p.name)}</option>`).join('')}</select> <input type="date" id="task-due"> <button data-sh="task-add" data-id="${esc(s.id)}">Añadir</button></p><p><small>Vencimiento opcional y explícito: la app no inventa fechas límite.</small></p></details>` : ''}`;
+  }
+
+  function detail(id, hits = []) {
+    const s = sh(id); if (!s) return '<p>Envío no encontrado.</p>';
+    const m = S.summarize(s);
+    const plates = (s.plates || []).slice().sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
+    return `<button data-sh="back">← Volver</button><section class="line"><h3>${esc(s.id)} · ${esc(s.route || '')}</h3><small>${esc(s.cargo || '')}</small><br>${tag('Cliente: ' + s.client)}${tag('Proveedor: ' + s.provider)}${tag(s.status)}</section>
+${summary(s)}
+<h3>Matrículas</h3>${plates.length ? `<section class="line">${m.plateNow.map(p => `<p><strong>${esc(p.role)} ${esc(p.value)}</strong> <small>desde ${esc(S.fmt(p.date))}${p.replaces ? ', sustituye a ' + esc(p.replaces) : ''}</small></p>`).join('')}${plates.some(p => p.replaces) ? '<p><small>Hay una corrección: el historial conserva los valores anteriores.</small></p>' : ''}</section>` : '<div class="notice">Ningún correo de este envío trae matrículas todavía.</div>'}
+<h3>Tareas</h3>${taskBlock(s)}
+${(s.conflicts || []).length ? `<h3>Datos que no coinciden con la ficha</h3>${s.conflicts.map(c => `<div class="notice">${esc(S.fmt(c.date))} · ${esc(c.text)}. No se ha cambiado la ficha: revisa cuál vale.</div>`).join('')}` : ''}
+<h3>Historial (${s.events.length})</h3>${s.events.slice().reverse().map(e => `<p><strong>${esc(S.fmt(e.date))}</strong> · ${e.side === 'gestion' ? tag('Gestión nuestra') : tag('Información')}${e.rejection ? tag('Rechazo', 'warn') : ''} ${esc(e.text)}<br><small>${esc(e.source)}</small></p>`).join('') || '<p>Sin historial.</p>'}
+<h3>Correos del envío (${s.mailIds.length})</h3>${s.mailIds.map(mailById).filter(Boolean).sort((a, b) => Date.parse(b.date) - Date.parse(a.date)).map(mm => mailBlock(mm, hits.includes(mm.id))).join('')}`;
+  }
+
+  function pending() {
+    const P = S.ensure(st()).pending;
+    if (!P.length) return '<p>No hay correos pendientes de relacionar.</p>';
+    return P.map(p => { const m = mailById(p.mailId); const a = p.ai;
+      const aiBox = a ? `<div class="notice"><strong>Sugerencia de IA${a.simulated ? ' (SIMULACIÓN, sin llamar a ninguna IA)' : ''}, no verificada:</strong> ${a.shipmentId ? esc(a.shipmentId) : 'ningún envío con seguridad'} · confianza ${esc(a.confidence)}<br>${esc(a.reason)}${a.outsideRules ? '<br><small>No coincide con las pistas de las reglas: compruébalo con más cuidado.</small>' : ''}</div>` : '';
+      return `<section class="line">${mailBlock(m)}${m.facts?.kind === 'rechazo' ? tag('Rechazo sin relacionar con seguridad', 'warn') : ''}<p><small>Reglas: ${esc(p.why)}</small></p>${aiBox}
+${a?.shipmentId ? `<button class="primary" data-sh="confirm" data-via="ai" data-mail="${esc(p.mailId)}" data-id="${esc(a.shipmentId)}">Aceptar sugerencia: es de ${esc(a.shipmentId)}</button>` : ''}${p.candidates.filter(c => c !== a?.shipmentId).map(c => `<button data-sh="confirm" data-mail="${esc(p.mailId)}" data-id="${esc(c)}">Es de ${esc(c)}</button>`).join('')}${ai?.ready() && !a ? `<button data-sh="ask" data-mail="${esc(p.mailId)}">Pedir sugerencia a la IA</button>` : ''}<button data-sh="discard" data-mail="${esc(p.mailId)}">Descartar</button></section>`; }).join('');
+  }
+
+  function results() {
+    const r = remote ? remote.results : S.search(st(), q);
+    if (r === null) return '<div class="notice">Escribe un DUA, expediente, matrícula o palabras del correo. Prueba con un número de DUA o «matrícula camión».</div>';
+    if (!r.length) return '<div class="notice"><strong>No he encontrado nada.</strong> Eso no significa que no haya llegado: puede estar en otro buzón, ser aún un correo pendiente, venir en un adjunto escaneado (la app no lee su texto) o usar otras palabras. La búsqueda es literal, no por significado.</div>';
+    return `<div class="notice">${r.length} envío(s).</div>` + r.map(x => `<div>${x.exact.length ? tag('Coincide por ' + x.exact.join(', '), 'ok') : ''}${sh(x.shipmentId) ? card(sh(x.shipmentId)) : ''}</div>`).join('');
+  }
+
+  function form() {
+    const f = (id, label, ph = '') => `<label>${label}<input id="ns-${id}" placeholder="${esc(ph)}"></label>`;
+    return `<section class="line"><h3>Nuevo envío</h3>${f('id', 'Referencia del envío', 'TR-0500')}${f('route', 'Ruta')}${f('client', 'Cliente')}${f('clientDomain', 'Dominio de correo del cliente', 'cliente.example')}${f('provider', 'Proveedor de transporte')}${f('providerDomain', 'Dominio de correo del proveedor')}${f('exp', 'Expediente', 'EXP-2611-12')}${f('dua', 'Número de DUA')}${f('bultos', 'Bultos')}${f('kg', 'Kilos')}<button data-sh="create">Crear envío</button><p><small>Los dominios solo sirven para proponer, nunca para asignar solos.</small></p></section>`;
+  }
+
+  async function paint(more = false) {
+    if (remote) { const t = ++tok; try { await remote.load({ sub, sel, q, more }, cache); } catch (err) { msg('No se pudo cargar: ' + err.message); } if (t !== tok) return; }
+    paintNow();
+  }
+  function paintNow() {
+    const body = sub === 'detail' ? detail(sel, hitsSel) : sub === 'pending' ? pending() : sub === 'search' ? `<label>Buscar<input id="sh-q" value="${esc(q)}" placeholder="DUA, expediente, matrícula o palabras"></label><div id="sh-results">${results()}</div>` : sub === 'new' ? form() : list();
+    host.innerHTML = (sub === 'detail' ? '' : head()) + `<div id="sh-body">${body}</div>`;
+  }
+  let hitsSel = [];
+
+  async function click(e) {
+    const b = e.target.closest('[data-sh]'); if (!b || b.disabled) return;
+    const a = b.dataset.sh, d = b.dataset;
+    try {
+      if (a === 'sub') { sub = d.v; sel = ''; }
+      else if (a === 'open') { sub = 'detail'; sel = d.id; hitsSel = []; }
+      else if (a === 'back') { sub = q && (remote ? remote.results?.length : S.search(st(), q)?.length) ? 'search' : 'list'; sel = ''; }
+      else if (a === 'more') { await paint(true); return; }
+      else if (a === 'demo') { const x = S.demoState().shipments; x.demo = true; x.demoCursor = 0; st().shipments = x; save(); msg('Ejemplo ficticio cargado.'); }
+      else if (a === 'simulate') { const x = S.ensure(st()); const m = S.DEMO_INBOX[x.demoCursor || 0]; if (!m) return; x.demoCursor = (x.demoCursor || 0) + 1; const r = S.ingestMail(st(), m); save(); msg(r.status === 'linked' ? `Correo añadido a ${r.shipmentId}. ${r.why}` : r.status === 'pending' ? 'Correo pendiente: ' + r.why : r.status === 'ignored' ? 'Correo sin relación con ningún envío.' : r.why); }
+      else if (a === 'ask') { const x = S.ensure(st()), m = mailById(d.mail); msg('Consultando a la IA…'); const open = remote ? await remote.openHeads() : x.items.filter(i => i.status !== 'Entregado'); const r = await ai.ask({ subject: m.subject, body: m.body, from: m.from }, open); if (r.error) throw Error('IA: ' + r.error); const ok = remote ? (await remote.op({ op: 'proposal', mailId: d.mail, proposal: r })).attached : S.attachProposal(st(), d.mail, r); ok ? msg('Sugerencia recibida. Es solo una propuesta: tú decides.') : msg('La IA devolvió un envío no válido; se ignora.'); if (!remote) save(); }
+      else if (a === 'confirm') { if (remote) await remote.op({ op: 'confirm', mailId: d.mail, shipmentId: d.id, via: d.via }); else { S.confirmPending(st(), d.mail, d.id, d.via); save(); } msg(`Correo añadido a ${d.id} con su fuente.`); }
+      else if (a === 'discard') { if (remote) await remote.op({ op: 'discard', mailId: d.mail }); else { S.confirmPending(st(), d.mail, null); save(); } msg('Correo descartado.'); }
+      else if (a === 'task-done') { if (taskOp) { await taskOp('complete-task', { shipmentId: d.id, taskId: d.task }); msg('Tarea marcada como hecha.'); } }
+      else if (a === 'task-add') { if (taskOp) { const txt = host.querySelector('#task-txt')?.value || ''; const dir = host.querySelector('#task-dir')?.value || 'int'; const who = host.querySelector('#task-who')?.value || ''; const due = host.querySelector('#task-due')?.value || ''; await taskOp('add-task', { shipmentId: d.id, task: { txt, dir, who, due } }); msg('Tarea añadida.'); } }
+      else if (a === 'create') { const v = k => host.querySelector('#ns-' + k)?.value.trim() || ''; const data = { id: v('id'), route: v('route'), client: v('client'), clientDomain: v('clientDomain'), provider: v('provider'), providerDomain: v('providerDomain'), exp: v('exp'), dua: v('dua'), bultos: v('bultos'), kg: v('kg') }; if (remote) await remote.op({ op: 'create', data }); else { S.addShipment(st(), data); save(); } sub = 'list'; msg('Envío creado.'); }
+      await paint();
+    } catch (err) { msg({ SHIPMENT_ID_REQUIRED: 'Falta la referencia del envío.', SHIPMENT_EXISTS: 'Ya existe un envío con esa referencia.', NOT_PENDING: 'Ese correo ya se había resuelto.', UNKNOWN_SHIPMENT: 'Envío no encontrado.', UNKNOWN_TASK: 'Esa tarea ya no existe.', INVALID_TASK: 'La tarea necesita una descripción (máx. 240).', INVALID_TASK_DIR: 'Tipo de tarea no válido.', INVALID_TASK_DUE: 'Fecha de vencimiento no válida.' }[err.message] || err.message); await paint(); }
+  }
+  function input(e) {
+    if (e.target.id !== 'sh-q') return;
+    q = e.target.value; if (!remote) { host.querySelector('#sh-results').innerHTML = results(); return; }
+    clearTimeout(input.t); input.t = setTimeout(async () => { try { await remote.load({ sub: 'search', q }, cache); } catch (err) { msg('No se pudo buscar: ' + err.message); return; } const el = host.querySelector('#sh-results'); if (el && q === e.target.value) el.innerHTML = results(); }, 250);
+  }
+  async function change(e) {
+    if (e.target.id !== 'ship-assignee' || !taskOp) return;
+    try { await taskOp('assign-shipment', { shipmentId: e.target.dataset.shId, who: e.target.value }); msg(e.target.value ? 'Envío asignado a ' + e.target.value + '.' : 'Envío sin persona asignada.'); } catch (err) { msg(err.message); }
+    await paint();
+  }
+  host.addEventListener('click', click); host.addEventListener('input', input); host.addEventListener('change', change);
+  paint();
+  return () => { host.removeEventListener('click', click); host.removeEventListener('input', input); host.removeEventListener('change', change); };
+}
+
+const SH=S;function createRemote(){return null}
+
+
+
+
+
+
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let disposeIntegration;
+const served=false;let liveMode=false,remote=null;if(served)import('/admin-ui.mjs').then(m=>m.mountAdmin()).catch(()=>{});if(served)fetch('/api/status',{credentials:'same-origin'}).then(r=>r.json()).then(t=>{liveMode=(!!t.graphConfigured&&!t.mock)||!!t.production;if(t.shipmentsApi&&!remote)remote=createRemote(SH);window.PRODUCTION=!!t.production;aiReady=!!t.aiProposer?.ready;if(liveMode||remote)render();}).catch(()=>{});
+let aiReady=false;
+async function askAi(mail,shipments){const st=await(await fetch('/api/status',{credentials:'same-origin'})).json();const r=await fetch('/api/shipments/propose',{method:'POST',credentials:'same-origin',headers:{'content-type':'application/json','x-csrf-token':st.csrf},body:JSON.stringify({confirm:true,mail,shipments})});return await r.json();}
+let workspaceRevision=0,workspaceDocH='',csrf='',actor='',saving=false;
+const me=()=>C.personById(state,actor)||C.ensureTeam(state)[0];
+const seesAll=()=>me().role==='Coordinador';
+async function workspace(action){if(!served)return;const out=$('#workspace-status');try{if(action==='save'){if(saving)return;saving=true;const r=await fetch('/api/workspace',{method:'POST',credentials:'same-origin',headers:{'content-type':'application/json','x-csrf-token':csrf},body:JSON.stringify({revision:workspaceRevision,docH:workspaceDocH,state})});const j=await r.json();if(!r.ok)throw Error(j.error);workspaceRevision=j.revision;workspaceDocH=j.docH;if(j.state){state=j.state;if(!state.cases.some(c=>c.id===selected))selected=state.cases[0]?.id||'';render();}}else{const st=await(await fetch('/api/status',{credentials:'same-origin'})).json();csrf=st.csrf;const r=await fetch('/api/workspace',{credentials:'same-origin'});if(!r.ok)throw Error('No se pudo cargar el espacio');const j=await r.json();state=j.state;workspaceRevision=j.revision;workspaceDocH=j.docH;selected=state.cases[0]?.id||'';render();}out.textContent='Servidor local: revisión '+workspaceRevision+'. Cambios compartidos solo al guardar.';}catch(e){if(/CONFLICT_RELOAD/.test(e.message)){try{download('conflicto-local-'+new Date().toISOString().slice(0,19).replace(/[:T]/g,'-')+'.json',JSON.stringify(state,null,2))}catch{}}out.textContent=(/CONFLICT_RELOAD/.test(e.message)?'Se descargó una copia de lo que escribiste (conflicto-local-*.json). ':'')+(e.message==='REVISION_CONFLICT_RELOAD_BEFORE_EDITING'?'Otra sesión guardó cambios. Exporta tus cambios locales y recarga, no se ha sobrescrito el servidor.':e.message==='RECORD_CONFLICT_RELOAD_BEFORE_EDITING'?'Otra persona modificó este mismo aviso o borrador. Exporta tus cambios y recarga: no se ha sobrescrito nada.':e.message==='CASE_CONFLICT_RELOAD_BEFORE_EDITING'?'Otra persona modificó este mismo expediente. Exporta tus cambios y recarga: no se ha sobrescrito nada. Los demás expedientes no se ven afectados.':e.message);}finally{saving=false;}}
+let state=C.blank(),selected='',view='cases';
+try{const x=JSON.parse(localStorage.getItem('expedient-demo-v1'));if(x?.version===C.VERSION)state=x;}catch{}
+actor=C.ensureTeam(state)[0].id;
+function save(){localStorage.setItem('expedient-demo-v1',JSON.stringify(state));}
+function get(){return state.cases.find(c=>c.id===selected);}
+function msg(t){$('#message').textContent=t;$('#message').hidden=false;}
+function download(name,text,type='application/json'){const u=URL.createObjectURL(new Blob([text],{type}));const a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),2000);}
+function status(c){return {draft:'En preparación',reviewed:'Revisado · demo',assigned:'Asignado · aviso local'}[c.status];}
+function render(){disposeIntegration?.();ensureTeamScope();disposeIntegration=null;$('#content').innerHTML='';save();{const bar=$('#workspace-bar');if(bar){const sh=view==='shipments'&&!!remote;bar.querySelectorAll('[data-workspace]').forEach(b=>b.hidden=sh);const st=$('#workspace-status');if(st)st.hidden=sh;let n=$('#ws-ship-note');if(!n){n=document.createElement('span');n.id='ws-ship-note';bar.append(n)}n.hidden=!sh;n.textContent='Los envíos se guardan solos: cada alta, confirmación o correo nuevo queda registrado al momento. Guardar espacio solo afecta a Expedientes, no a Envíos.'}}{const tabs=[['cases','Expedientes'],['tasks','Tareas'],['shipments','Envíos'],['inbox','Avisos y borradores'],['knowledge','Conocimiento'],['connections','Conexiones'],['automation','Automatización'],...(served?[['chat','Chat']]:[])];$('#nav').innerHTML=tabs.map(([v,label])=>`<button class="${view===v?'on':''}" data-view="${v}">${label}</button>`).join('');}
+ if(view==='shipments'){$('#content').innerHTML=teamBar()+'<div id="sh-host"></div>';disposeIntegration=shipmentsUI({host:$('#sh-host'),getState:()=>state,save,esc,msg,demo:!liveMode,remote,ai:{ready:()=>aiReady,ask:askAi},team:()=>C.ensureTeam(state),taskOp});}if(view==='chat'&&served&&typeof chatUI==='function')disposeIntegration=chatUI({host:$('#content'),esc,actor:()=>me().name,msg,goSource:(src)=>{const sh=src.shipmentId||src.id;view='shipments';render();setTimeout(()=>{const host=document.querySelector('#content');const b=document.createElement('button');b.dataset.sh='open';b.dataset.id=sh;b.hidden=true;host.append(b);b.click();b.remove();setTimeout(()=>{if(src.kind==='mail'){const el=host.querySelector('[data-mail-id="'+CSS.escape(src.id)+'"]');if(el){el.classList.add('hit');el.scrollIntoView({block:'center'});}else msg('Fuente no disponible: el correo ya no está indexado en la ficha del envío.');}else{const d=host.querySelector('#sh-body');if(d&&/Envío no encontrado/.test(d.textContent))msg('Fuente no disponible: ese envío ya no existe.');}},700);},0);}});if(view==='automation')renderAutomation();if(view==='cases')renderCases();if(view==='tasks')renderTasks();if(view==='inbox')renderInbox();if(view==='knowledge')renderKnowledge();if(view==='connections')renderConnections();}
+function renderCases(){const c=get();$('#content').innerHTML=`${teamBar()}<section class="toolbar"><button class="primary" data-action="new">Crear expediente</button>${liveMode?'':'<button data-action="sample">Cargar ejemplo ficticio</button>'}<button data-action="backup">Exportar datos locales</button></section><div class="layout"><aside><h2>Tu bandeja</h2>${state.cases.filter(x=>seesAll()||x.agent===me().name||x.routing?.agent===me().name).map(x=>`<button class="case ${selected===x.id?'selected':''}" data-case="${x.id}"><strong>${esc(x.title)}</strong><span>${esc(status(x))}</span><small>${x.lines.length} líneas · ${esc(x.agent||x.routing?.agent||'Sin responsable')}</small></button>`).join('')||'<p>No hay expedientes.'+(window.PRODUCTION?' Crea uno con «Crear expediente» o espera a que llegue correo.':' Crea uno o carga el ejemplo.')+'</p>'}</aside><article>${c?detail(c):'<h2>Del documento a la revisión</h2><p>Crea un expediente, importa líneas CSV o añádelas a mano, propone códigos desde referencias y revisa antes de asignar.</p><div class="notice">Solo datos ficticios. No conecta cuentas ni presenta o envía documentos. Los motores de proveedor no están integrados.</div>'}</article></div>`;}
+function detail(c){const t=C.totals(c),i=C.issues(c);return `<div class="heading"><div><span class="badge">${esc(status(c))}</span><h2>${esc(c.title)}</h2><p>${esc(c.provider)} · ${esc(c.agent||'Sin asignar')}</p></div><button data-action="dossier">Descargar expediente JSON</button></div><div class="notice">DEMO NO DECLARABLE. Un formato HS correcto no prueba que exista o sea aplicable. Los documentos son ficticios. Los candidatos oficiales acotados no equivalen a clasificación legal ni TARIC10.</div><div class="fields"><label>Nombre<input data-field="title" value="${esc(c.title)}"></label><label>Perfil<select data-field="provider">${[...new Set([c.provider,'Formato genérico','Motor proveedor A pendiente','Motor proveedor B pendiente'])].map(x=>`<option ${x===c.provider?'selected':''}>${x}</option>`).join('')}</select></label><label>Valor esperado (EUR)<input type="number" min="0" step="0.01" data-field="expectedValue" value="${esc(c.expectedValue)}"></label><label>Peso neto esperado (kg)<input type="number" min="0" step="0.01" data-field="expectedNet" value="${esc(c.expectedNet)}"></label></div>${c.preparation?preparationView(c):''}<h3>Líneas del expediente</h3><div class="actions"><button data-action="add-line">Añadir línea</button><button data-action="csv-in">Importar CSV</button><button data-action="csv-template">Plantilla ficticia CSV</button>${!c.automation?'<button data-action="propose">Proponer HS desde referencias locales</button>':''}</div><p class="muted">Coincidencia exacta de descripción + material. Sin coincidencia o con contradicción: queda pendiente. Nunca asigna un código por intuición.</p>${c.lines.map((l,n)=>`<section class="line"><h4>Línea ${n+1} · ${esc(l.ref||'Sin referencia')}</h4>${l.decision?decisionView(l):''}<div class="fields">${[['ref','Referencia'],['description','Descripción'],['material','Material'],['hs','HS propuesto / revisado'],['value','Valor EUR'],['net','Neto kg'],['source','Fuente / fila']].map(([k,label])=>`<label>${label}<input data-line="${l.id}" data-key="${k}" value="${esc(l[k])}" ${['value','net'].includes(k)?'type="number" min="0" step="0.01"':''}></label>`).join('')}</div>${l.proposal?`<p class="notice">${esc(l.proposal)}</p>`:''}<label class="check"><input type="checkbox" data-confirm="${l.id}" ${l.confirmed?'checked':''}>He revisado esta línea (demostración)</label><button data-remove="${l.id}">Quitar línea</button></section>`).join('')||'<p>Sin líneas.</p>'}<h3>Documentos y observaciones</h3><label>Añadir documento de texto ficticio (.txt)<input type="file" id="docfile" accept=".txt"></label><p class="muted">Se guarda su contenido en este navegador y en las exportaciones. No añadas documentos reales a esta demo.</p>${c.documents.map(d=>`<p>${esc(d.name)} · ${d.text.length} caracteres</p>`).join('')}<label>Notas<textarea data-field="notes">${esc(c.notes)}</textarea></label><div class="totals"><span>Valor calculado <strong>${t.value.toFixed(2)} EUR</strong></span><span>Neto calculado <strong>${t.net.toFixed(2)} kg</strong></span></div><h3>Revisión</h3>${i.length?`<ul class="warnings">${i.map(v=>`<li>${esc(v)}</li>`).join('')}</ul>`:'<p class="ok">'+(c.reviewedAt?'Revisión de demostración registrada.':'Comprobaciones locales superadas. Falta confirmar la revisión humana.')+'</p>'}<div class="actions"><button class="primary" data-action="review">Confirmar revisión del expediente</button><select id="agent"><option value="">Elegir responsable ficticio</option>${C.ensureTeam(state).filter(p=>!p.absent).map(p=>`<option>${esc(p.name)}</option>`).join('')}</select><button data-action="assign">Asignar y crear aviso local</button><button data-action="draft">Preparar borrador</button><button data-action="csv-out">Exportar líneas CSV</button></div><h3>Trazabilidad</h3><ul>${c.audit.map(a=>`<li>${esc(new Date(a.at).toLocaleString('es-ES'))} · ${esc(a.action)}</li>`).join('')}</ul>`;}
+function renderInbox(){$('#content').innerHTML=`${teamBar()}<h2>Avisos y borradores</h2><div class="notice">Avisos dentro de la app. En modo servidor se comparten al guardar y recargar el espacio. No se envían correos ni notificaciones externas.</div><h3>Avisos de asignación</h3>${state.notices.filter(n=>seesAll()||n.to===me().name).map(n=>`<section class="line"><strong>${esc(n.to)}</strong><p>${esc(n.text)}</p>${!state.cases.find(c=>c.id===n.caseId)?.reviewedAt?'<p class="notice">Aviso desactualizado: expediente modificado, pendiente de nueva revisión.</p>':''}<span class="badge">${n.read?'Leído localmente':'Sin leer localmente'}</span><button data-read="${n.id}">Marcar leído</button></section>`).join('')||'<p>No hay avisos.</p>'}<h3>Borradores para revisión</h3>${state.drafts.map(d=>`<section class="line"><label>Destinatario ficticio<input data-draft="${d.id}" data-dkey="to" value="${esc(d.to)}"></label><label>Asunto<input data-draft="${d.id}" data-dkey="subject" value="${esc(d.subject)}"></label><label>Cuerpo<textarea data-draft="${d.id}" data-dkey="body">${esc(d.body)}</textarea></label><p>Estado: ${state.cases.find(c=>c.id===d.caseId)?.reviewedAt?'borrador local, no enviado':'desactualizado: expediente modificado, volver a revisar'}.</p><button data-download-draft="${d.id}">Descargar borrador TXT</button></section>`).join('')||'<p>No hay borradores.</p>'}`;}
+function renderKnowledge(){const q=$('#knowledge-query')?.value||'';const list=state.knowledge.filter(k=>(k.title+' '+k.body).toLowerCase().includes(q.toLowerCase()));$('#content').innerHTML=`<h2>Conocimiento local con fuentes</h2><p>Búsqueda literal con fuentes. Los TXT elegidos en OneDrive se importan manualmente desde Conexiones, no se sincronizan solos.</p><label>Buscar<input id="knowledge-query" value="${esc(q)}" placeholder="Palabra o frase"></label><button data-action="search">Buscar</button><label>Pregunta sobre las fuentes encontradas<input id="knowledge-question" maxlength="1000"></label><button data-action="prepare-knowledge">Preparar consulta con fuentes</button><label>Añadir texto ficticio<input type="file" id="knowledgefile" accept=".txt"></label>${list.map(k=>`<section class="line"><h3>${esc(k.title)}</h3><p>${esc(k.body.slice(0,1800))}</p><small>Fuente: ${esc(k.source)} · ${esc(k.date)}${k.body.length>1800?' · Vista previa truncada':''}</small></section>`).join('')||'<p>Sin resultados.</p>'}`;}
+function renderConnections(){disposeIntegration=integrationUI({host:$('#content'),esc,initialPreview:sessionStorage.getItem('knowledge-query-preview')||'',onKnowledge(d){state.knowledge.push({id:C.uid(),title:d.name,body:d.text,source:d.source+' · '+d.id+' · modificado '+d.modified,date:d.retrieved.slice(0,10)});save();msg('Texto añadido con fuente. Guarda el espacio para compartirlo.');},onImport(m,mock){const c=C.newCase(m.subject||'Correo sin asunto','Formato genérico');c.documents.push({name:(mock?'SIMULACIÓN ':'')+'Vista previa correo '+m.id,text:m.bodyPreview||''});c.notes='Origen: '+(mock?'simulación':'Microsoft Graph')+'; correo '+m.id+'. Vista previa incompleta, sin adjuntos.';C.audit(c,'Expediente creado manualmente desde vista previa; requiere preparación y revisión');state.cases.unshift(c);selected=c.id;save();msg('Expediente creado, sin líneas ni revisión automática. Abre Expedientes para completarlo.');}});}
+async function act(action){const c=get();if(action?.startsWith('event-')){if(!served)throw Error('Usa la app Node en modo simulado.');const r=await fetch('/api/events/synthetic',{method:'POST',headers:{'content-type':'application/json','x-csrf-token':csrf},body:JSON.stringify({scenario:action.slice(6)})});const j=await r.json();if(!r.ok)throw Error(j.error);await workspace('load');msg(j.duplicate?'Evento duplicado ignorado: no se creó otro expediente.':'Evento procesado: expediente preparado automáticamente.');view='automation';}if(action==='prepare-knowledge'){const q=$('#knowledge-query').value,question=$('#knowledge-question').value;const docs=state.knowledge.filter(k=>(k.title+' '+k.body).toLowerCase().includes(q.toLowerCase())).slice(0,3);if(!docs.length||!question.trim())throw Error('Escribe una pregunta y busca fuentes primero.');sessionStorage.setItem('knowledge-query-preview',JSON.stringify({question,sources:docs.map(d=>({source:d.source,date:d.date,text:d.body.slice(0,2500)}))}));view='connections';}if(action==='new'){const name=prompt('Nombre ficticio del expediente');if(!name?.trim())return;const n=C.newCase(name,'Formato genérico');state.cases.unshift(n);selected=n.id;}if(action==='sample'){if(liveMode)throw Error('Con cuentas reales conectadas no se mezclan datos de ejemplo.');const demo=C.sample();state.cases.push(...demo.cases);state.history=demo.history;state.knowledge.push(...demo.knowledge);selected=demo.cases[0].id;}if(action==='backup')download('demo-local.json',JSON.stringify(state,null,2));if(action==='add-line'&&c){C.invalidate(c);c.lines.push({id:C.uid(),ref:'',description:'',material:'',hs:'',value:0,net:0,source:'',confirmed:false});}if(action==='csv-in')$('#csvfile').click();if(action==='csv-template')download('plantilla-ficticia.csv','ref;description;material;value;net;source\nDEMO-A;Pieza de demostración A;Material ficticio;120;15;Factura ficticia fila 1','text/csv');if(action==='propose'&&c){if(c.automation)throw Error('Usa los candidatos oficiales por línea. No reemplaces la evidencia del evento con histórico genérico.');C.invalidate(c);for(const l of c.lines){const p=C.propose(l,state.history);l.confirmed=false;l.hs=p.code;l.proposal=p.status==='proposal'?'Propuesta desde '+p.source:p.status==='conflict'?'Conflicto entre referencias: resolver manualmente.':'Sin evidencia: introduce un código contrastado o deja pendiente.';}C.audit(c,'Propuestas HS generadas desde referencias sintéticas');}if(action==='review'&&c){C.review(c);msg('Revisión confirmada solo para esta demo.');}if(action==='assign'&&c){C.assign(state,c,$('#agent').value);msg('Asignación guardada. Aviso local creado, no enviado.');}if(action==='draft'&&c){if(!c.reviewedAt)throw Error('Confirma la revisión antes de preparar este borrador.');state.drafts.push({id:C.uid(),caseId:c.id,to:'responsable@ejemplo.test',subject:'Revisión del expediente '+c.title,body:'Hola,\n\nEl expediente ficticio '+c.title+' está preparado para revisión. Este mensaje es una demostración.\n\nGracias.',status:'local_draft'});C.audit(c,'Borrador local creado, no enviado');view='inbox';}if(action==='csv-out'&&c)download('lineas-demo-no-declarables.csv',C.csv(c),'text/csv');if(action==='dossier'&&c)download('expediente-demo-no-declarable.json',JSON.stringify(C.exportCase(c),null,2));if(action==='connection-status'){msg('Modo local confirmado: no se ha iniciado ninguna petición de red.');}render();}
+document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;try{if(b.dataset.team){actor=b.dataset.team;selected='';render();return;}if(b.dataset.abs){const p=C.setAbsent(state,b.dataset.abs,!C.personById(state,b.dataset.abs).absent);save();msg(p.absent?p.name+' marcada como ausente: no se le asigna nada nuevo; sus tareas abiertas siguen visibles en «Tareas».':p.name+' vuelve a estar disponible.');render();return;}if(b.dataset.taskDone){const [sh,tid]=b.dataset.taskDone.split('|');await taskOp('complete-task',{shipmentId:sh,taskId:tid});msg('Tarea marcada como hecha.');render();return;}if(b.dataset.shOpen){view='shipments';render();setTimeout(()=>{const h=document.createElement('button');h.dataset.sh='open';h.dataset.id=b.dataset.shOpen;h.hidden=true;const host=document.querySelector('#sh-host')||document.querySelector('#content');host.append(h);h.click();h.remove();},0);return;}if(b.dataset.acceptCandidate){const c=get(),l=c.lines.find(l=>l.id===b.dataset.acceptCandidate);if(!l?.decision?.proposed||c.preparation?.issues.length)throw Error('Candidato o documentos pendientes. No se aplica código.');C.invalidate(c);l.hs=l.decision.proposed;l.confirmed=false;C.audit(c,'Candidato NC8 aceptado para revisión: '+l.ref+' '+l.hs);render();return;}if(b.dataset.workspace){await workspace(b.dataset.workspace);return;}if(b.dataset.view){view=b.dataset.view;render();}if(b.dataset.case){selected=b.dataset.case;view='cases';render();}if(b.dataset.action)await act(b.dataset.action);if(b.dataset.remove){const c=get();C.invalidate(c);c.lines=c.lines.filter(l=>l.id!==b.dataset.remove);C.audit(c,'Línea quitada por el usuario');render();}if(b.dataset.read){state.notices.find(n=>n.id===b.dataset.read).read=true;render();}if(b.dataset.downloadDraft){const d=state.drafts.find(d=>d.id===b.dataset.downloadDraft);if(!state.cases.find(c=>c.id===d.caseId)?.reviewedAt)throw Error('Borrador desactualizado: revisa el expediente y genera uno nuevo.');download('borrador-no-enviado.txt','Para: '+d.to+'\nAsunto: '+d.subject+'\n\n'+d.body,'text/plain');}}catch(err){msg(err.message);}});
+document.addEventListener('change',async e=>{const el=e.target,c=get();if(el.dataset.taskRe){const [sh,tid]=el.dataset.taskRe.split('|');if(el.value){taskOp('assign-task',{shipmentId:sh,taskId:tid,who:el.value}).then(()=>{msg('Tarea reasignada a '+el.value+'.');render();}).catch(err=>msg(err.message));}return;}if(view==='connections')return;if(el.id==='agent'||el.id==='knowledge-query'||el.id==='knowledge-question')return;try{if(el.dataset.field&&c){if(c.preparation)c.preparation.needsReconciliation=true;C.invalidate(c);c[el.dataset.field]=el.value;C.audit(c,'Campo editado: '+el.dataset.field);}if(el.dataset.line&&c){if(c.preparation)c.preparation.needsReconciliation=true;C.invalidate(c);const l=c.lines.find(x=>x.id===el.dataset.line);l[el.dataset.key]=['value','net'].includes(el.dataset.key)?(el.value===''?NaN:Number(el.value)):el.value;l.confirmed=false;}if(el.dataset.confirm&&c){C.invalidate(c);c.lines.find(x=>x.id===el.dataset.confirm).confirmed=el.checked;}if(el.dataset.draft){state.drafts.find(d=>d.id===el.dataset.draft)[el.dataset.dkey]=el.value;}if(el.id==='csvfile'&&el.files[0]&&c){C.invalidate(c);const ls=C.parseCsv(await el.files[0].text());c.lines.push(...ls);C.audit(c,'CSV importado: '+ls.length+' líneas');}if(el.id==='docfile'&&el.files[0]&&c){if(el.files[0].size>250000)throw Error('Límite 250 KB para texto de demo.');C.invalidate(c);c.documents.push({name:el.files[0].name,text:await el.files[0].text()});C.audit(c,'Documento local añadido');}if(el.id==='knowledgefile'&&el.files[0]){if(el.files[0].size>250000)throw Error('Límite 250 KB.');state.knowledge.push({id:C.uid(),title:el.files[0].name,source:el.files[0].name,body:await el.files[0].text(),date:new Date().toISOString().slice(0,10)});}render();}catch(err){msg(err.message);}});
+// En modo servidor, los recuentos de la barra y la vista Tareas consultan TODOS los envíos abiertos (tope 200),
+// no solo la página cargada, y la vista indica el alcance en vivo.
+let teamScope={heads:null,total:0,at:0};
+function ensureTeamScope(){
+ if(!remote)return;
+ if(teamScope.heads&&Date.now()-teamScope.at<15000)return;
+ (async()=>{try{
+  await remote.load({sub:'list'},{items:[],mails:[],pending:[]}); // refresca stats (total real) sin tocar la caché de la pantalla
+  const heads=await remote.openHeads();
+  teamScope={heads,total:remote.stats?.shipments??heads.length,at:Date.now()};render();
+ }catch{teamScope.at=Date.now();}})();
+}
+const scopeItems=()=>remote?(teamScope.heads||SH.ensure(state).items):SH.ensure(state).items;
+const scopedOpenTasks=()=>SH.openTasksFromItems(scopeItems());
+const scopeNote=()=>remote?(teamScope.heads?SH.taskScopeNote(teamScope.heads.length,teamScope.total):'Cargando el recuento completo de envíos abiertos…'):'';
+function teamBar(){
+ const team=C.ensureTeam(state);const counts={};
+ try{for(const o of scopedOpenTasks())if(o.task.who)counts[o.task.who]=(counts[o.task.who]||0)+1;}catch{}
+ for(const p of team)counts[p.name]=(counts[p.name]||0)+C.openCasesOf(state,p.name);
+ return `<div class="team-bar" role="group" aria-label="Equipo ficticio">${team.map(p=>`<button class="chip${p.id===me().id?' sel':''}${p.absent?' absent':''}" data-team="${p.id}" title="Ver la bandeja como ${esc(p.name)}"><strong>${esc(p.name)}</strong> <small>${esc(p.role)}${counts[p.name]?' · '+counts[p.name]+' abierta'+(counts[p.name]===1?'':'s'):''}</small>${p.absent?' <span class="tag warn">ausente</span>':''}</button><button class="chip-toggle" data-abs="${p.id}" title="${p.absent?'Marcar regreso':'Marcar ausencia'} de ${esc(p.name)}">${p.absent?'↩':'✋'}</button>`).join('')}<small class="team-note">Equipo ficticio: eliges con qué persona miras la bandeja. No es inicio de sesión ni un control de permisos.${scopeNote()?' '+esc(scopeNote()):''}</small></div>`;
+}
+async function taskOp(action,payload){
+ teamScope.at=0;
+ if(remote){await remote.op({op:action,...payload});teamScope.heads=null;}
+ else{
+  if(action==='add-task')SH.addTask(state,payload.shipmentId,payload.task);
+  else if(action==='complete-task')SH.completeTask(state,payload.shipmentId,payload.taskId);
+  else if(action==='assign-task')SH.assignTask(state,payload.shipmentId,payload.taskId,payload.who);
+  else if(action==='assign-shipment')SH.assignShipment(state,payload.shipmentId,payload.who);
+  save();
+ }
+}
+function renderTasks(){
+ const team=C.ensureTeam(state);let open=[];try{open=scopedOpenTasks();}catch{}
+ let pendCount=0;try{pendCount=SH.ensure(state).pending.length;}catch{}
+ const byWho=new Map();for(const o of open){const k=o.task.who||'(sin persona asignada)';if(!byWho.has(k))byWho.set(k,[]);byWho.get(k).push(o);}
+ const section=(who,rows)=>{const p=team.find(x=>x.name===who);
+  return `<section class="line"><h3>${esc(who)}${p?` <small>${esc(p.role)}</small>${p.absent?' <span class="tag warn">ausente: no recibe asignaciones nuevas; reasigna sus tareas abiertas</span>':''}`:''}</h3>${rows.length?rows.map(o=>{const lbl=SH.dueLabel(o.task.due);return `<p><span class="tag">${o.task.dir==='ext'?'externa':'interna'}</span> ${esc(o.task.txt)} · <button data-sh-open="${esc(o.shipmentId)}">${esc(o.shipmentId)}</button>${o.task.due?` · vence ${esc(o.task.due)} <span class="tag ${/vencida|HOY/.test(lbl)?'warn':''}">${esc(lbl)}</span>`:''} <button data-task-done="${esc(o.shipmentId)}|${esc(o.task.id)}">Hecha</button> <select data-task-re="${esc(o.shipmentId)}|${esc(o.task.id)}"><option value="">Reasignar…</option>${team.filter(x=>!x.absent&&x.name!==o.task.who).map(x=>`<option>${esc(x.name)}</option>`).join('')}</select></p>`;}).join(''):'<p>Sin tareas abiertas.</p>'}</section>`;};
+ let signals=[];try{signals=SH.ensure(state).items.map(sh=>({sh,f:SH.riskFlags(sh)})).filter(x=>x.f.length);}catch{}
+ $('#content').innerHTML=`${teamBar()}<h2>Tareas</h2>
+ <div class="notice">Tareas internas y externas por envío, con vencimiento explícito (nada deducido). Etiquetas «vencida Xd», «HOY», «mañana», «en Xd», aviso de inactividad (4 o más días sin movimiento) y aviso de ETA próxima (7 días o menos) sin borrador registrado. Los correos por clasificar NO son tareas: siguen aparte en Envíos → Pendientes (${pendCount} ahora).</div>
+ ${[...byWho.entries()].map(([w,r])=>section(w,r)).join('')||'<p>No hay tareas abiertas.</p>'}
+ ${signals.length?`<h3>Avisos de envíos</h3>${signals.map(x=>`<section class="line"><strong>${esc(x.sh.id)}</strong>${x.sh.assignee?' · '+esc(x.sh.assignee):''}${team.find(p=>p.name===x.sh.assignee)?.absent?' <span class="tag warn">persona ausente</span>':''}<br>${x.f.map(f=>'⚠ '+esc(f)).join('<br>')}</section>`).join('')}`:''}
+ ${remote?`<p><small>${esc(scopeNote())} Los avisos de envíos se calculan sobre las fichas abiertas en pantalla.</small></p>`:''}`;
+}
+function renderAutomation(){const a=state.automation||{events:[]};$('#content').innerHTML=`<h2>Entrada de correo y preparación automática</h2><div class="notice">En el arranque simulado entra un evento de correo ficticio. El servidor reúne hilo, procesa adjunto XLSX con el parser integrado del preparador existente, concilia, propone candidatos y asigna la preparación. No aprueba revisión ni envía nada.</div><p>Los botones inyectan eventos de prueba, no realizan manualmente cada etapa. Un mismo ID se ignora al repetirse. El receptor Microsoft delta opcional está implementado, apagado por defecto y probado con simulaciones. Estado en Conexiones; configuración y límites en docs/RECEIVER.md. No se ha conectado una cuenta real.</p><div class="actions">${[['complete','Entrada completa / repetir'],['ambiguous','Entrada con composición desconocida'],['discrepancy','Entrada con unidades distintas'],['missing','Entrada sin packing']].map(([id,label])=>`<button data-action="event-${id}">${label}</button>`).join('')}</div><h3>Eventos procesados</h3>${a.events.map(e=>`<section class="line"><strong>${esc(e.eventId)}</strong><p>${esc(e.result)} · ${esc(e.threadId)}</p><button data-case="${e.caseId}">Abrir expediente preparado</button></section>`).join('')||'<p>Arranca npm run demo:simulated para recibir el evento inicial.</p>'}<h3>Reglas de asignación ficticias</h3><p>Asunto con «stationery»: Operador A; resto: Operador B. Es asignación de preparación, no aprobación aduanera. El texto de un correo no puede añadir reglas, permisos ni destinos.</p>`;}
+function preparationView(c){const p=c.preparation;return `<section class="line"><h3>Expediente preparado por evento</h3><p>Estado: ${esc(c.reviewedAt?'Revisado por persona, demostración':{awaiting_human_classification:'Pendiente de clasificación y revisión humana',blocked:'Bloqueado por incidencias'}[p.stage]||p.stage)}. Preparación asignada a ${esc(c.routing.agent)} por ${esc(c.routing.rule)}. ${esc(c.routing.reason)}</p><p>Territorio ${esc(c.territory)}, fecha de ejemplo ${esc(c.declarationDate)}. Catálogo NC edición 2026, verificado 23/11/2026; no valida medidas de una operación concreta.</p><details><summary>1. Correo e hilo completo de la simulación</summary><p>${esc(c.mail.from)} · ${esc(c.mail.received)}</p><p>${esc(c.mail.body)}</p>${c.mail.thread.map(m=>`<blockquote><strong>${esc(m.from)} · ${esc(m.date)}</strong><p>${esc(m.body)}</p></blockquote>`).join('')}</details><details><summary>2. Documentos y extracción integrada</summary><p>${esc(p.preparer.name)}. Commit ${esc(p.preparer.commit)}. Parser real de hojas XLSX, no llamada al clasificador completo ni reglas privadas.</p><p>Factura ${esc(p.extraction?.invoiceSheet||'ausente')}, packing ${esc(p.extraction?.packingSheet||'ausente')}. Las filas fuente aparecen por línea.</p></details><h4>3. Conciliación y faltantes</h4>${p.issues.length?`<ul class="warnings">${p.issues.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>`:'<p class="ok">Factura y packing conciliados en unidades, importe, bruto, neto y bultos. Origen documentado por ficha ficticia.</p>'}${p.needsReconciliation?'<p class="warnings">Datos modificados: requiere nueva conciliación desde evento corregido.</p>':''}<h4>4. Pasos sugeridos por estado</h4><ol>${(c.reviewedAt?['Revisión humana registrada en demostración','Guardar espacio para compartir el estado revisado','Descargar XLSX genérico y revisar borrador, sin envío externo']:p.steps).map(s=>`<li>${esc(s)}</li>`).join('')}</ol><h4>5. Partidas genéricas por NC y origen</h4>${served?`<p><a href="/api/dossier?id=${encodeURIComponent(c.id)}">Descargar XLSX genérico revisado, guardar espacio antes</a></p>`:''}${groupedView(c)}<p>Sin tipos impositivos, valor en aduana calculado, régimen inferido, presentación DUA o formato de un motor específico.</p></section>`;}
+function groupedView(c){const groups={};for(const l of c.lines){const key=(l.hs||'PENDIENTE')+' / '+(l.origin||'sin origen');const g=groups[key]||={value:0,net:0,units:0,refs:[]};g.value+=Number(l.value||0);g.net+=Number(l.net||0);g.units+=Number(l.units||0);g.refs.push(l.ref);}return Object.entries(groups).map(([k,g])=>`<p>${esc(k)} · refs ${esc(g.refs.join(', '))} · ${g.value.toFixed(2)} EUR · ${g.net.toFixed(2)} kg · ${g.units} unidades</p>`).join('')||'<p>Sin líneas preparadas.</p>';}
+function decisionView(l){const d=l.decision;return `<div class="notice"><h4>4. Candidatos HS6 / NC8 con evidencia</h4><p>${esc({proposal:'Candidato respaldado, pendiente de decisión humana',needs_information:'Faltan datos',outside_scope:'Fuera de alcance',unsupported:'Producto fuera del catálogo'}[d.status]||d.status)}. Fuente: <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=OJ:L_202501926" target="_blank" rel="noreferrer">Anexo oficial UE 2026, capítulo 96</a>. No es clasificación legal validada.</p>${d.questions.map(q=>`<p>${esc(q)}</p>`).join('')}${d.candidates.map(x=>`<p>${x.eligible?'Candidato':'Descartado'}: HS ${esc(x.hs)} / NC ${esc(x.cn)} · ${esc(x.label)}<br>${esc(x.official)}<br>${esc(x.reason)}</p>`).join('')}${d.proposed&&l.hs!==d.proposed?`<button data-accept-candidate="${l.id}">Aceptar candidato ${esc(d.proposed)} para revisión</button>`:d.proposed?`<p>${l.confirmed?'Candidato aceptado y línea confirmada en demostración.':'Candidato aceptado. Falta revisar y confirmar la línea.'}</p>`:'<p>HS vacío, datos insuficientes o fuera de alcance.</p>'}</div>`;}
+
+window.DEMO={get state(){return state},render};render();if(served){$('#workspace-bar').hidden=false;if(!window.PRODUCTION)document.querySelector('footer').textContent='App local de demostración. No presenta declaraciones ni envía correos. Los cambios permanecen en este navegador hasta Guardar espacio en servidor; entonces también se guardan en disco y se comparten al recargar. Sin seguridad de producción.';if(!window.PRODUCTION)document.querySelector('header .tag').textContent='Servidor local';workspace('load');}
+</script></body></html>
